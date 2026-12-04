@@ -1,0 +1,793 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E6 Board Visuals</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same board as Exercise 4. Chalk colours for meaning:
+   yellow = query (and tokens), blue = keys, green = values, pink = weights. */
+:root {
+  --board: #1f2c28;
+  --panel: #263631;
+  --line: #3b4f48;
+  --chalk: #ecebe2;
+  --dim: #a7b4ad;
+  --yellow: #f1d47a;
+  --blue: #93c6e6;
+  --pink: #f0a7a2;
+  --orange: #f2b47a;
+  --green: #a9d8a1;
+  --hand: "Kalam", "Comic Sans MS", cursive;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body { background: var(--board); color: var(--chalk); font-family: var(--body); font-size: 17px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+header { display: grid; gap: 6px; padding-bottom: 18px; border-bottom: 2px dashed var(--line); }
+h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--dim); max-width: 75ch; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
+nav a { color: var(--blue); text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 30px; border-bottom: 2px dashed var(--line); min-height: 92vh; align-content: start; scroll-margin-top: 8px; }
+.sec-head { display: grid; gap: 4px; }
+.station { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+h2 { font-family: var(--hand); font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; margin: 0; line-height: 1.15; text-wrap: balance; }
+.lead { margin: 0; color: var(--dim); max-width: 80ch; }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; display: grid; gap: 12px; min-width: 0; }
+.say { border-left: 3px solid var(--pink); padding: 4px 0 4px 12px; color: var(--chalk); font-family: var(--hand); font-size: 19px; line-height: 1.35; }
+.note { font-size: 15px; color: var(--dim); margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: 500 15px var(--body); color: var(--chalk); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+button:hover { border-color: var(--dim); }
+button[aria-pressed="true"] { background: var(--chalk); color: var(--board); border-color: var(--chalk); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+input[type="range"] { accent-color: var(--yellow); width: 100%; }
+label { font-size: 15px; color: var(--dim); }
+.row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 70px; gap: 10px; align-items: center; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+svg { width: 100%; height: auto; display: block; font-family: var(--body); fill: var(--chalk); }
+/* the text colour and font sit on the svg, so that fill and font attributes on single texts win */
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--dim); font-weight: 500; }
+td.off, th.off { opacity: .12; }
+.kpis { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--dim); }
+.kpis b { color: var(--chalk); font-family: var(--mono); font-weight: 500; }
+.two { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.q { color: var(--yellow); } .k { color: var(--blue); } .v { color: var(--green); } .w { color: var(--pink); }
+.bar { display: inline-block; height: 12px; background: var(--pink); border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+.cells { display: inline-flex; gap: 2px; vertical-align: middle; }
+.cells i { position: relative; display: inline-block; width: 40px; height: 22px; border-radius: 2px; font: 500 12px/22px var(--mono); font-style: normal; text-align: center; }
+.cells.labelled, .cells:has(small) { margin-bottom: 16px; }
+.cells small { position: absolute; left: 50%; top: 23px; transform: translateX(-50%); font: 10.5px/1.2 var(--body); color: var(--dim); white-space: nowrap; }
+.cells:has(small) i { width: 76px; }
+td .cells i { width: 33px; font-size: 11px; }
+#tkTable th, #tkTable td { padding: 5px 5px; }
+#tkTable small { font-weight: 400; font-size: 11px; }
+
+/* the formula as buttons */
+.formula-big { font-family: var(--mono); font-size: clamp(20px, 3vw, 32px); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; justify-content: center; padding: 14px 0; }
+.formula-big button { font: inherit; border-radius: 8px; padding: 2px 8px; border: 1.5px dashed var(--line); }
+.formula-big button[aria-pressed="true"] { background: none; border-style: solid; border-color: currentColor; box-shadow: 0 0 0 2px var(--panel), 0 0 0 4px currentColor; }
+.formula-big .frac { display: inline-grid; justify-items: center; }
+.formula-big .frac > span:first-of-type { padding: 0 6px 4px; display: flex; gap: 4px; }
+.formula-big .frac > span:last-of-type { padding-top: 6px; border-top: 2px solid var(--chalk); justify-self: stretch; text-align: center; }
+.explain { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 8px 16px; }
+.explain dt { color: var(--dim); font-size: 15px; }
+.explain dd { margin: 0; }
+.formula { font-family: var(--mono); font-size: 16px; background: var(--board); border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+.formula .dimmed { opacity: .3; }
+.tokrow { display: flex; flex-wrap: wrap; gap: 6px; }
+.tokrow button { font: 18px var(--mono); border-radius: 6px; border: 1.5px solid var(--yellow); padding: 4px 10px; white-space: pre; }
+.tokrow button[aria-pressed="true"] { background: var(--yellow); color: var(--board); border-color: var(--yellow); }
+footer { padding-top: 22px; color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+footer a, .lead a, .note a { color: var(--blue); }
+details.faq { border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; background: var(--board); }
+details.faq summary { cursor: pointer; font-family: var(--hand); font-size: 19px; color: var(--yellow); }
+details.faq[open] summary { margin-bottom: 6px; }
+details.faq p { margin: 4px 0; }
+.faqs { display: grid; gap: 8px; }
+.shape-rule { font-family: var(--mono); font-size: clamp(18px, 2.3vw, 25px); display: flex; flex-wrap: wrap; gap: 4px 28px; align-items: baseline; }
+.shape-rule .in { color: var(--pink); font-weight: 600; }
+.shape-rule small { font-family: var(--body); font-size: 14px; color: var(--dim); }
+.mathbig { font-family: var(--mono); font-size: clamp(20px, 2.6vw, 28px); text-align: center; padding: 6px 0; }
+.fr { display: inline-grid; vertical-align: middle; text-align: center; margin: 0 6px; }
+.fr > span:first-child { border-bottom: 2px solid var(--chalk); padding: 0 10px 4px; }
+.fr > span:last-child { padding-top: 4px; }
+.prompt-line { font-family: var(--mono); font-size: 20px; display: flex; flex-wrap: wrap; gap: 4px; }
+.prompt-line span { padding: 2px 6px; border-radius: 4px; border: 1.5px solid transparent; }
+.prompt-line span.in { border-color: var(--yellow); }
+.prompt-line span.new { background: var(--yellow); color: var(--board); }
+.prompt-line span.out { opacity: .3; }
+table.plain td, table.plain th { text-align: left; white-space: normal; }
+.real { border: 1.5px dashed var(--pink); border-radius: 8px; padding: 8px 14px; display: grid; gap: 6px; }
+.real b.tag { font-family: var(--hand); font-size: 18px; color: var(--pink); font-weight: 400; }
+.real table { font-size: 14px; }
+.keyhint { position: fixed; right: 14px; bottom: 10px; font-size: 13px; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style>
+/* Exercise 6 additions */
+.o { color: var(--orange); }
+.board-h { font-family: var(--hand); font-size: 22px; color: var(--yellow); margin: 10px 0 0; font-weight: 700; }
+.cap { font: 11px var(--mono); color: var(--dim); display: inline-flex; gap: 2px; }
+.cap span { width: 33px; text-align: center; overflow: hidden; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>The whole block, in chalk</h1>
+  <p>Interactive sketches for Exercise 6: what happens in a transformer block besides attention. <span class="q">Yellow</span> is the query and the tokens, <span class="k">blue</span> the keys, <span class="v">green</span> the values, <span class="w">pink</span> the weights, <span class="o">orange</span> the position. Everything runs in the browser; no model is called. The sizes are toy sizes; boxes marked <span class="w">"Toy sizes"</span> say how big the real ones are.</p>
+  <nav aria-label="Sections">
+    <a href="#block">1 · The whole block</a><a href="#position">2 · Position added to X</a><a href="#rope">3 · RoPE: position by rotation</a><a href="#nope">4 · Four ways, and none</a><a href="#heads">5 · Many heads</a><a href="#mlp">6 · Residual, norm, MLP</a><a href="#patterns">7 · Heads to look for</a>
+  </nav>
+</header>
+
+<!-- 1 -->
+<section id="block">
+  <div class="sec-head"><span class="station">Station ③, all of it</span><h2>Last week one head; today the whole block</h2>
+  <p class="lead">A transformer block has two steps, attention and an MLP. Each reads the token vectors, and its result is <b>added</b> to them. SmolLM2 stacks 30 such blocks. Click a part.</p></div>
+  <div class="stage">
+    <svg id="blkSvg" viewBox="0 0 1000 330" role="img" aria-label="One transformer block: norm, attention, add, norm, MLP, add"></svg>
+    <div id="blkText" class="say" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="position">
+  <div class="sec-head"><span class="station">Fix 1 · the original Transformer, GPT-2</span><h2>Add where each token stands to X</h2>
+  <p class="lead">Exercise 5, Task 4(b): attention alone treats the tokens as a set, so the order has to be put in. The first way: give every position its own vector and add it to the token's row of X. The original Transformer builds that vector from sines and cosines; GPT-2 learns it. Move the position: each pair of numbers is a clock hand that turns at its own speed.</p></div>
+  <div class="stage">
+    <div class="row"><label for="peP">position p</label><input id="peP" type="range" min="0" max="63" step="1" value="5"><span class="num" id="pePv"></span></div>
+    <svg id="peSvg" viewBox="0 0 1000 300" role="img" aria-label="Sinusoidal position encoding as clock hands and as a heatmap"></svg>
+    <div class="formula">PE(p, 2i) = sin(p · ω<sub>i</sub>) &nbsp;·&nbsp; PE(p, 2i+1) = cos(p · ω<sub>i</sub>) &nbsp;·&nbsp; ω<sub>i</sub> = 1 / 10000<sup>2i/d</sup> &nbsp;·&nbsp; row of X = token's row + PE(p)</div>
+    <div id="peSum"></div>
+    <p class="note"><b>The learned version (GPT-2, BERT).</b> A second table, one row per position, learned like the token table and added the same way. GPT-2's has 1024 rows of 768 numbers, so GPT-2 cannot read past 1024 tokens. Both versions say <i>where</i> a token stands (absolute position); the next sketch says <i>how far apart</i> two tokens are.</p>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="rope">
+  <div class="sec-head"><span class="station">Fix 2 · Llama, Qwen, SmolLM2</span><h2>RoPE: rotate the query and the key</h2>
+  <p class="lead">RoPE leaves X alone. Inside attention, each query and key is turned by an angle that grows with its position: position × θ. The score q · k then depends only on how far apart the two tokens are. Move both positions by the same amount: the score stays.</p></div>
+  <div class="stage">
+    <div class="two">
+      <div style="display:grid; gap:8px; min-width:0">
+        <svg id="ropeSvg" viewBox="0 0 400 400" role="img" aria-label="A query and a key rotated by their positions" style="max-width:430px"></svg>
+        <div class="row"><label for="ropeI"><span class="q">query</span> at position i</label><input id="ropeI" type="range" min="0" max="15" step="1" value="5"><span class="num" id="ropeIv"></span></div>
+        <div class="row"><label for="ropeJ"><span class="k">key</span> at position j</label><input id="ropeJ" type="range" min="0" max="15" step="1" value="3"><span class="num" id="ropeJv"></span></div>
+        <div class="controls"><button type="button" id="ropeUp">both + 3</button><button type="button" id="ropeDown">both − 3</button><button type="button" id="ropeReset">i = 5, j = 3</button></div>
+        <div class="kpis" id="ropeStats" aria-live="polite"></div>
+      </div>
+      <div style="display:grid; gap:6px; min-width:0">
+        <svg id="ropeMap" viewBox="0 0 400 420" role="img" aria-label="Score for every pair of positions"></svg>
+        <p class="note">The score for every pair of positions (i, j). Stripes run parallel to the diagonal: same distance i − j, same score.</p>
+      </div>
+    </div>
+    <div class="formula">rotate(v, p) = ( v<sub>1</sub> cos pθ − v<sub>2</sub> sin pθ , &nbsp;v<sub>1</sub> sin pθ + v<sub>2</sub> cos pθ ) &nbsp;·&nbsp; score = rotate(q, i) · rotate(k, j) &nbsp;depends on i − j only</div>
+    <h3 class="board-h">One speed is not enough: many pairs, many speeds</h3>
+    <p class="note" style="margin:0">With one speed, two distances that differ by a full turn look the same. So a 64-number query is cut into 32 pairs, and each pair turns at its own speed, θ<sub>k</sub> = 100 000<sup>−k/32</sup> in SmolLM2: fast pairs tell neighbours apart, slow pairs tell near from far, like the second, minute and hour hands of a clock.</p>
+    <div class="row"><label for="ropeOff">distance i − j</label><input id="ropeOff" type="range" min="0" max="12" step="0.05" value="3"><span class="num" id="ropeOffv"></span></div>
+    <svg id="ropeDials" viewBox="0 0 1000 200" role="img" aria-label="Four pairs turning at different speeds"></svg>
+    <div class="real"><div><b class="tag">Toy sizes.</b> Here one pair with θ = 0.5. SmolLM2 rotates 32 pairs per head, in every head of all 30 blocks; GPT-2 does not use RoPE but the learned table of sketch 2.</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="nope">
+  <div class="sec-head"><span class="station">Overview</span><h2>Four ways to tell the order, one of them is none</h2>
+  <p class="lead">A model that writes left to right has the causal mask, and the mask counts: the first token sees one token, the fifth sees five. That is already some position information, so some models add none at all (NoPE).</p></div>
+  <div class="stage">
+    <div class="scroll"><table class="plain">
+      <thead><tr><th>way</th><th>what is done</th><th>what the model gets</th><th>used by</th></tr></thead>
+      <tbody>
+        <tr><td>none (NoPE)</td><td>nothing; only the causal mask</td><td>counts, from the mask (demo below)</td><td>research models; some layers of recent long-context models</td></tr>
+        <tr><td>sines and cosines, added</td><td>a fixed vector per position added to X (sketch 2)</td><td>where each token stands</td><td>the original Transformer (2017)</td></tr>
+        <tr><td>learned table, added</td><td>a learned vector per position added to X</td><td>where each token stands, up to a fixed length</td><td>GPT-2, BERT</td></tr>
+        <tr><td>RoPE</td><td>q and k rotated by position (sketch 3)</td><td>how far apart two tokens are</td><td>Llama family, Qwen, Mistral, SmolLM2</td></tr>
+      </tbody></table></div>
+    <h3 class="board-h">The mask counts</h3>
+    <p class="note" style="margin:0">Let the first token hand over the value 1 and every other token 0, and let every token look evenly at all the tokens it may see. Token i sees i + 1 tokens, so it receives 1 / (i + 1): its position. Switch the mask off and the count is gone.</p>
+    <div class="controls"><button type="button" id="nopeMask" aria-pressed="true">causal mask</button></div>
+    <svg id="nopeSvg" viewBox="0 0 1000 230" role="img" aria-label="With the causal mask, even attention gives each token one over its position plus one"></svg>
+    <p class="note">Haviv et al. (2022) trained language models with no position information at all and found they still learn where tokens stand; Kazemnejad et al. (2023) compare the four ways on longer texts than seen in training. Links at the bottom.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="heads">
+  <div class="sec-head"><span class="station">Inside the attention step</span><h2>Many heads, one block</h2>
+  <p class="lead">One row of weights sums to 1, so one head can spread its attention only one way. Two heads with their own matrices can look at two things at once. Click a token and compare its two rows.</p></div>
+  <div class="stage">
+    <div class="tokrow" id="hhRow" role="group" aria-label="Token that looks"></div>
+    <svg id="hhSvg" viewBox="0 0 1000 250" role="img" aria-label="Weights of one token under two heads"></svg>
+    <div id="hhSay" class="say" aria-live="polite"></div>
+    <h3 class="board-h">In SmolLM2: 9 heads in each of 30 blocks</h3>
+    <div class="two">
+      <div style="display:grid; gap:8px; min-width:0">
+        <svg id="hdGrid" viewBox="0 0 520 330" role="img" aria-label="Grid of 30 blocks times 9 heads"></svg>
+        <div class="kpis"><span>SmolLM2-135M: <b>30 × 9 = 270</b> maps</span><span>GPT-2 small: <b>12 × 12 = 144</b> maps</span><span>shape in Task 3: <b>(30, 9, n, n)</b></span></div>
+      </div>
+      <div style="display:grid; gap:6px; min-width:0">
+        <svg id="hdMap" viewBox="0 0 300 300" role="img" aria-label="Attention map of the selected head" style="max-width:340px"></svg>
+        <p class="note" id="hdLabel" aria-live="polite"></p>
+      </div>
+    </div>
+    <svg id="hdFlow" viewBox="0 0 1000 440" role="img" aria-label="Nine heads of one block, their outputs concatenated and multiplied by W_O"></svg>
+    <p class="note">Each head has its own W<sub>Q</sub> (576 × 64) and gives its own map. SmolLM2 saves memory: groups of 3 heads share one W<sub>K</sub> and one W<sub>V</sub> (grouped-query attention). The 9 outputs of 64 numbers are glued to 576 and multiplied by W<sub>O</sub>, so the result has the shape of X and can be added to it. The small maps above are made up; Task 3 shows the real ones.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="mlp">
+  <div class="sec-head"><span class="station">The rest of the block</span><h2>Residual stream, norm and MLP</h2>
+  <p class="lead">Follow the second <span class="num">40</span> through one block. Nothing is overwritten: attention adds what the token fetched from other tokens, the MLP adds what it computes from that. Step through.</p></div>
+  <div class="stage">
+    <div class="controls"><button id="mlpPrev" type="button">← step</button><button id="mlpNext" type="button">step →</button><span class="note" id="mlpLabel"></span></div>
+    <svg id="mlpSvg" viewBox="0 0 1000 380" role="img" aria-label="One token's vector through norm, attention, add, norm, MLP, add"></svg>
+    <div id="mlpSay" class="say" aria-live="polite"></div>
+    <div class="formula">x ← x + Attention(RMSNorm(x)) &nbsp;·&nbsp; x ← x + MLP(RMSNorm(x)) &nbsp;·&nbsp; RMSNorm(x) = g ⊙ x / √(mean of x²) &nbsp;·&nbsp; MLP(x) = W<sub>down</sub>( SiLU(W<sub>gate</sub> x) ⊙ W<sub>up</sub> x )</div>
+    <h3 class="board-h">The MLP of SmolLM2, and where the parameters are</h3>
+    <svg id="mlpShape" viewBox="0 0 1000 210" role="img" aria-label="The MLP widens 576 numbers to 1536 and back"></svg>
+    <div class="controls"><button type="button" id="parShow" aria-pressed="false">show where SmolLM2's 135 M parameters are (Task 4)</button></div>
+    <svg id="parSvg" viewBox="0 0 1000 120" role="img" aria-label="Parameters of SmolLM2 by part"></svg>
+    <div class="real"><div><b class="tag">Toy sizes.</b> Here a vector of 6 labelled numbers, and the steps are made up to be readable. In SmolLM2 the vector has 576 unlabelled numbers and goes through 30 blocks; what a number "means" has to be found out, which is the work of interpretability (Lecture 5).</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="patterns">
+  <div class="sec-head"><span class="station">Task 3 in one picture</span><h2>Three kinds of heads to look for</h2>
+  <p class="lead">Nobody tells a head what to do, but after training many heads show one of a few patterns. Click one to see its shape, then look for it in your 270 maps. These maps are drawn by hand; yours are real.</p></div>
+  <div class="stage">
+    <div class="controls" role="group" aria-label="Pattern"><button type="button" data-pat="sink">first token</button><button type="button" data-pat="prev">previous token</button><button type="button" data-pat="numbers">the example numbers</button><button type="button" data-pat="spread">spread out</button></div>
+    <div class="two">
+      <svg id="patSvg" viewBox="0 0 470 490" role="img" aria-label="A schematic attention map" style="max-width:500px"></svg>
+      <div style="display:grid; gap:10px; align-content:start; min-width:0">
+        <div id="patSay" class="say" aria-live="polite"></div>
+        <dl class="explain" id="patExplain"></dl>
+      </div>
+    </div>
+    <p class="note">A head's weights show where it looks, not why the model answers what it answers: the value it fetches, the other 269 heads and the MLPs all count too (Lecture 5).</p>
+  </div>
+</section>
+
+<footer>
+  <span>Further reading: EleutherAI, <a href="https://blog.eleuther.ai/rotary-embeddings/" target="_blank" rel="noopener">Rotary Embeddings: A Relative Revolution</a> · Su et al. 2021, <a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">RoFormer (RoPE)</a> · Haviv et al. 2022, <a href="https://arxiv.org/abs/2203.16634" target="_blank" rel="noopener">Language models without positional encodings still learn positional information</a> · Kazemnejad et al. 2023, <a href="https://arxiv.org/abs/2305.19466" target="_blank" rel="noopener">The impact of positional encoding on length generalization</a> · Elhage et al. 2021, <a href="https://transformer-circuits.pub/2021/framework/index.html" target="_blank" rel="noopener">A Mathematical Framework for Transformer Circuits</a> · Olsson et al. 2022, <a href="https://arxiv.org/abs/2209.11895" target="_blank" rel="noopener">In-context Learning and Induction Heads</a> · Xiao et al. 2023, <a href="https://arxiv.org/abs/2309.17453" target="_blank" rel="noopener">Attention sinks</a> · <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener">Transformer Explainer</a></span>
+  <span>LLMs for Physical Systems · Exercise 6 · Universität des Saarlandes · WiSe 2026/27</span>
+</footer>
+</div>
+
+<script>
+
+const C = { chalk: "#ecebe2", dim: "#a7b4ad", line: "#3b4f48", yellow: "#f1d47a", blue: "#93c6e6", pink: "#f0a7a2", green: "#a9d8a1", board: "#1f2c28", panel: "#263631" };
+const MONO = "IBM Plex Mono, monospace", HAND = "Kalam, cursive";
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function arrowDefs(svg, id, color) {
+  const defs = el("defs", {}, svg);
+  const m = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+}
+function softmax(scores) { const m = Math.max(...scores); const e = scores.map(s => Math.exp(s - m)); const sum = e.reduce((a, b) => a + b, 0); return e.map(v => v / sum); }
+const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+const fmtT = T => T < 0.1 ? T.toFixed(3) : T < 1 ? T.toFixed(2) : T.toFixed(1);
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+/* a vector as a row of coloured cells with its numbers */
+function cells(values, color, digits = 1, labels = null) {
+  const top = Math.max(1, ...values.map(Math.abs));
+  return `<span class="cells">` + values.map((v, i) => { const a = Math.abs(v) / top; return `<i style="background:${rgba(color, 0.12 + 0.88 * a)}; color:${a > 0.45 ? C.board : C.dim}">${v.toFixed(digits)}${labels ? `<small>${labels[i]}</small>` : ""}</i>`; }).join("") + `</span>`;
+}
+
+/* a label like "W_Q", "Z_3" or "√d_k": the one character after _ is drawn as a subscript */
+function label(parent, x, y, s, attrs = {}) {
+  const parts = s.split(/_(.)/);
+  const t = txt(parent, x, y, parts[0], { "font-family": MONO, "font-size": 18, "font-weight": 600, "text-anchor": "middle", ...attrs });
+  for (let k = 1; k < parts.length; k += 2) {
+    const sub = el("tspan", { "baseline-shift": "sub", "font-size": "0.7em" }, t); sub.textContent = parts[k];
+    if (parts[k + 1]) { const rest = el("tspan", {}, t); rest.textContent = parts[k + 1]; }
+  }
+  return t;
+}
+/* a matrix as a grid of squares, one square per number; a big matrix is cut with ⋮ and ⋯ */
+function gridSize(o) {
+  const R = Math.min(o.rows, o.cap[0]), Cc = Math.min(o.cols, o.cap[1]);
+  return { R, Cc, w: Cc * o.cs + (o.cols > Cc ? 22 : 0), h: R * o.cs + (o.rows > R ? 18 : 0) };
+}
+function drawGrid(svg, x, y, opts) {
+  const o = { cs: 20, cap: [99, 99], color: C.chalk, val: () => 1, fmt: null, opacity: 1, top: 0.85, ...opts };
+  const { R, Cc, w, h } = gridSize(o);
+  const g = el("g", { opacity: o.opacity }, svg);
+  const shown = [];
+  for (let i = 0; i < R; i++) for (let j = 0; j < Cc; j++) { const v = o.val(i, j); if (v != null) shown.push(Math.abs(v)); }
+  const big = Math.max(1e-9, ...shown);
+  for (let i = 0; i < R; i++) for (let j = 0; j < Cc; j++) {
+    const v = o.val(i, j), a = v == null ? null : 0.1 + o.top * Math.abs(v) / big;
+    const cx = x + j * o.cs, cy = y + i * o.cs;
+    el("rect", { x: cx, y: cy, width: o.cs, height: o.cs, fill: a == null ? "none" : rgba(o.color, a), stroke: a == null ? C.line : C.panel, "stroke-width": 1.2 }, g);
+    if (a == null && o.cs > 14) el("line", { x1: cx + 6, y1: cy + o.cs - 6, x2: cx + o.cs - 6, y2: cy + 6, stroke: C.line }, g);
+    if (v != null && o.fmt) txt(g, cx + o.cs / 2, cy + o.cs / 2 + 4, o.fmt(v), { "text-anchor": "middle", "font-size": Math.min(12, o.cs * 0.36), "font-family": MONO, fill: a > 0.6 ? "#111a17" : C.chalk, "font-weight": a > 0.6 ? 600 : 400 });
+  }
+  el("rect", { x, y, width: Cc * o.cs, height: R * o.cs, fill: "none", stroke: o.color, "stroke-width": 1.6 }, g);
+  if (o.hl != null && o.hl < R) el("rect", { x: x - 3, y: y + o.hl * o.cs - 3, width: Cc * o.cs + 6, height: o.cs + 6, rx: 4, fill: "none", stroke: C.yellow, "stroke-width": 2.5 }, g);
+  if (o.rows > R) txt(g, x + Cc * o.cs / 2, y + R * o.cs + 15, "⋮", { "text-anchor": "middle", "font-size": 16, fill: o.color });
+  if (o.cols > Cc) txt(g, x + Cc * o.cs + 11, y + R * o.cs / 2 + 5, "⋯", { "text-anchor": "middle", "font-size": 16, fill: o.color });
+  if (o.name) label(g, x + Cc * o.cs / 2, y - 10, o.name, { fill: o.color });
+  if (o.dims !== false) txt(g, x + Cc * o.cs / 2, y + h + 15, `${o.rows} × ${o.cols}`, { "text-anchor": "middle", "font-size": 12, fill: C.dim, "font-family": MONO });
+  return { w, h };
+}
+const short = v => v === 0 ? "0" : Number.isInteger(v) ? String(v) : Math.abs(v) < 1 ? v.toFixed(2).replace(/^(-?)0/, "$1") : v.toFixed(1);
+
+/* the seven tokens of the Exercise 5 board: vectors and matrices chosen by hand, the arithmetic is real */
+const TOK = (() => {
+  const words = ["filler", " 40", " phr", ",", " temperature", " 40", " °C"];
+  // x = [number, ingredient, temperature, unit, position]
+  const kind = [[0, 1, 0, 0], [1, 0, 0, 0], [0, 0, 0, 1], [0, 0, 0, 0], [0, 0, 1, 0], [1, 0, 0, 0], [0, 0, 0, 1]];
+  const X = kind.map((r, i) => [...r, +(i / 6).toFixed(2)]);
+  const mat = (W, x) => W.map(row => dot(row, x));
+  const WQ = [[6, 0, 0, 0, 0], [6, 0, 0, 0, 0], [0, 0, 0, 8, 0], [9, 0, 0, 6, 0]];   // a number asks for an ingredient or a temperature word; a unit asks for a number; both prefer near tokens
+  const WK = [[0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [1, 0, 0, 0, 0], [0, 0, 0, 0, 1]];   // a key says: ingredient, temperature, number, position
+  const WV = [[0, 1, 0, 0, 0], [0, 0, 1, 0, 0], [1, 0, 0, 0, 0]];                    // a value gives back: ingredient, temperature, number
+  const Q = X.map(x => mat(WQ, x)), K = X.map(x => mat(WK, x)), V = X.map(x => mat(WV, x));
+  const DK = 4;
+  function row(i, mask = true) {
+    const scores = K.map((k, j) => mask && j > i ? -Infinity : dot(Q[i], k) / Math.sqrt(DK));
+    const w = softmax(scores);
+    return { scores, w, out: V[0].map((_, d) => w.reduce((s, wj, j) => s + wj * V[j][d], 0)) };
+  }
+  return { words, X, WQ, WK, WV, Q, K, V, DK, row };
+})();
+
+C.orange = "#f2b47a";
+function tokenButtons(boxId, onPick) {
+  const box = document.getElementById(boxId);
+  TOK.words.forEach((w, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = w.trim(); b.addEventListener("click", () => onPick(i)); box.appendChild(b); });
+  return cur => box.querySelectorAll("button").forEach((b, i) => b.setAttribute("aria-pressed", String(i === cur)));
+}
+const tokName = i => `"${TOK.words[i].trim()}"` + (TOK.words[i] === " 40" ? (i === 1 ? " (first)" : " (second)") : "");
+const signedColor = (v, top = 1) => { const a = Math.min(1, Math.abs(v) / top); return v >= 0 ? rgba(C.orange, 0.12 + 0.88 * a) : rgba(C.blue, 0.12 + 0.88 * a); };
+
+/* 1 · the whole block */
+(() => {
+  const svg = document.getElementById("blkSvg");
+  const info = {
+    x: ["X", "One row per token: its row of the embedding table (Exercise 5, sketch 2). In SmolLM2 the position is not added here; it enters inside attention (sketch 3)."],
+    norm: ["RMSNorm", "Rescales each token's vector to a typical size, before attention and again before the MLP: x divided by the root of the mean of x², times learned weights. It keeps the numbers in a range where training works (sketch 6)."],
+    attn: ["Attention", "Exercise 5: each token gathers information from the tokens before it. 9 heads side by side, each with its own map (sketch 5). In SmolLM2 the position comes in here: queries and keys are rotated (RoPE, sketch 3)."],
+    add: ["+ (the residual stream)", "The result is added to the token's vector, never written over it. The running vector is called the residual stream: every part reads from it and adds to it (sketch 6)."],
+    mlp: ["MLP", "Works on each token alone, no token sees another here: 576 numbers widened to 1536 and back. About 60 % of SmolLM2's parameters (sketch 6, Task 4)."],
+    stack: ["× 30 blocks", "30 blocks of the same shape, each with its own numbers, one after the other. After the last one, the output head (station ④, Exercise 4) turns the last token's vector into next-token probabilities."],
+  };
+  let active = "attn";
+  function box(g, key, x, y, w, h, title, sub, color) {
+    const on = key === active;
+    const grp = el("g", { tabindex: 0, role: "button", "aria-label": info[key][0], style: "cursor:pointer" }, g);
+    el("rect", { x, y, width: w, height: h, rx: 10, fill: on ? rgba(color, 0.25) : "none", stroke: color, "stroke-width": on ? 2.6 : 1.6 }, grp);
+    txt(grp, x + w / 2, y + h / 2 - (sub ? 4 : -5), title, { "text-anchor": "middle", "font-size": 15, "font-weight": 600, fill: on ? C.chalk : color });
+    if (sub) txt(grp, x + w / 2, y + h / 2 + 16, sub, { "text-anchor": "middle", "font-size": 11.5, fill: C.dim });
+    grp.addEventListener("click", () => { active = key; draw(); });
+    grp.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); active = key; draw(); } });
+  }
+  function plus(g, cx, cy) {
+    const on = active === "add";
+    const grp = el("g", { style: "cursor:pointer", tabindex: 0, role: "button", "aria-label": "add" }, g);
+    el("circle", { cx, cy, r: 16, fill: on ? rgba(C.chalk, 0.25) : C.panel, stroke: C.chalk, "stroke-width": on ? 2.6 : 1.6 }, grp);
+    txt(grp, cx, cy + 7, "+", { "text-anchor": "middle", "font-size": 22, "font-weight": 600 });
+    grp.addEventListener("click", () => { active = "add"; draw(); });
+  }
+  function draw() {
+    svg.innerHTML = ""; arrowDefs(svg, "arB", C.chalk);
+    const yR = 250;
+    // the residual stream
+    el("line", { x1: 150, y1: yR, x2: 870, y2: yR, stroke: rgba(C.chalk, active === "add" ? 0.5 : 0.22), "stroke-width": 14, "stroke-linecap": "round" }, svg);
+    txt(svg, 510, yR + 40, "residual stream: each token's vector, carried along and added to", { "text-anchor": "middle", "font-size": 14, fill: C.dim, "font-family": HAND });
+    box(svg, "x", 16, yR - 34, 120, 68, "X", "one row per token", C.chalk);
+    el("line", { x1: 136, y1: yR, x2: 150, y2: yR, stroke: C.chalk, "stroke-width": 2 }, svg);
+    // branch 1
+    const branch = (x0, normX, mainX, mainW, key, title, sub, color, addX) => {
+      el("path", { d: `M ${x0} ${yR - 8} L ${x0} 112 L ${normX - 4} 112`, fill: "none", stroke: C.chalk, "stroke-width": 1.6, "marker-end": "url(#arB)" }, svg);
+      box(svg, "norm", normX, 82, 84, 60, "RMSNorm", "", C.dim);
+      el("line", { x1: normX + 84, y1: 112, x2: mainX - 4, y2: 112, stroke: C.chalk, "stroke-width": 1.6, "marker-end": "url(#arB)" }, svg);
+      box(svg, key, mainX, 52, mainW, 120, title, sub, color);
+      el("path", { d: `M ${mainX + mainW} 112 L ${addX} 112 L ${addX} ${yR - 20}`, fill: "none", stroke: C.chalk, "stroke-width": 1.6, "marker-end": "url(#arB)" }, svg);
+      plus(svg, addX, yR);
+    };
+    branch(170, 190, 300, 170, "attn", "Attention", "9 heads · tokens look at tokens", C.yellow, 500);
+    branch(530, 550, 660, 150, "mlp", "MLP", "each token alone", C.green, 840);
+    // RoPE tag inside attention
+    el("rect", { x: 312, y: 140, width: 52, height: 22, rx: 5, fill: rgba(C.orange, 0.3), stroke: C.orange }, svg);
+    txt(svg, 338, 156, "RoPE", { "text-anchor": "middle", "font-size": 12, fill: C.orange, "font-weight": 600 });
+    txt(svg, 410, 156, "Exercise 5", { "text-anchor": "middle", "font-size": 11, fill: C.dim, "font-style": "italic" });
+    // stack
+    box(svg, "stack", 885, yR - 34, 105, 68, "× 30", "blocks, then ④", C.pink);
+    el("line", { x1: 870, y1: yR, x2: 885, y2: yR, stroke: C.chalk, "stroke-width": 2 }, svg);
+    el("rect", { x: 150, y: 40, width: 720, height: 250, rx: 14, fill: "none", stroke: C.line, "stroke-dasharray": "6 6" }, svg);
+    txt(svg, 160, 30, "one transformer block", { "font-size": 15, fill: C.dim, "font-family": HAND });
+    document.getElementById("blkText").textContent = `${info[active][0]}: ${info[active][1]}`;
+  }
+  draw();
+})();
+
+/* 2 · position added to X: sines and cosines */
+(() => {
+  const d = 16, P = 64, slider = document.getElementById("peP");
+  const omega = i => 1 / Math.pow(10000, (2 * i) / d);
+  const pe = p => Array.from({ length: d }, (_, k) => k % 2 === 0 ? Math.sin(p * omega(k / 2)) : Math.cos(p * omega((k - 1) / 2)));
+  const emb40 = [0.4, -0.3, 0.9, 0.1, -0.6, 0.2, 0.5, -0.1, 0.3, 0.7, -0.4, 0.2, 0.1, -0.2, 0.6, 0.3];   // made up: the row of "40" in the token table
+  slider.addEventListener("input", draw);
+  function draw() {
+    const p = +slider.value; document.getElementById("pePv").textContent = p;
+    const svg = document.getElementById("peSvg"); svg.innerHTML = "";
+    // clocks: one per pair
+    txt(svg, 10, 18, "8 pairs = 8 clock hands, each turning at its own speed", { "font-size": 14, fill: C.dim, "font-family": HAND });
+    for (let i = 0; i < d / 2; i++) {
+      const cx = 50 + i * 62, cy = 70, r = 24, a = p * omega(i);
+      el("circle", { cx, cy, r, fill: "none", stroke: C.line, "stroke-width": 1.5 }, svg);
+      el("line", { x1: cx, y1: cy, x2: cx + r * Math.sin(a), y2: cy - r * Math.cos(a), stroke: C.orange, "stroke-width": 2.6, "stroke-linecap": "round" }, svg);
+      const period = 2 * Math.PI / omega(i);
+      txt(svg, cx, cy + 42, `pair ${i}`, { "text-anchor": "middle", "font-size": 11, fill: C.dim });
+      txt(svg, cx, cy + 56, period < 1000 ? `turn: ${period.toFixed(0)}` : `turn: ${(period / 1000).toFixed(0)}k`, { "text-anchor": "middle", "font-size": 10.5, fill: C.dim, "font-family": MONO });
+    }
+    txt(svg, 50, 150, "turn: tokens for one full turn", { "font-size": 11, fill: C.dim });
+    // heatmap: dims down, positions across
+    const hx = 540, hy = 30, cw = 6.8, ch = 13;
+    txt(svg, hx, 18, "PE for positions 0 … 63 (columns), 16 numbers each (rows)", { "font-size": 12, fill: C.dim });
+    for (let q = 0; q < P; q++) { const v = pe(q); v.forEach((x, k) => el("rect", { x: hx + q * cw, y: hy + k * ch, width: cw - 0.5, height: ch - 0.5, fill: signedColor(x) }, svg)); }
+    el("rect", { x: hx + p * cw - 1.5, y: hy - 3, width: cw + 3, height: d * ch + 6, fill: "none", stroke: C.yellow, "stroke-width": 2 }, svg);
+    txt(svg, hx + p * cw + cw / 2, hy + d * ch + 18, `p = ${p}`, { "text-anchor": "middle", "font-size": 12, fill: C.yellow, "font-family": MONO });
+    txt(svg, hx - 6, hy + 8, "fast", { "text-anchor": "end", "font-size": 11, fill: C.dim });
+    txt(svg, hx - 6, hy + d * ch - 2, "slow", { "text-anchor": "end", "font-size": 11, fill: C.dim });
+    txt(svg, 10, 200, "orange: positive · blue: negative", { "font-size": 11.5, fill: C.dim });
+    // sum for the two 40
+    const row = (name, v, col) => `<div style="display:grid; grid-template-columns:230px 1fr; gap:10px; align-items:center"><span class="note">${name}</span><span class="cells">${v.map(x => `<i style="background:${col ? signedColor(x, 1.6) : signedColor(x)}; width:34px; color:${Math.abs(x) > 0.8 ? C.board : C.dim}">${x.toFixed(1).replace("-0.0", "0.0")}</i>`).join("")}</span></div>`;
+    const p1 = 1, p2 = 5;
+    document.getElementById("peSum").innerHTML = `<div style="display:grid; gap:4px">
+      ${row(`row of "40" in the token table`, emb40)}
+      ${row(`+ PE(${p1}) → the first 40`, emb40.map((x, k) => x + pe(p1)[k]), true)}
+      ${row(`+ PE(${p2}) → the second 40`, emb40.map((x, k) => x + pe(p2)[k]), true)}
+      <span class="note">Same token, same table row, but after adding the position the two rows of X differ (the token row is made up; d = 16 here, 512 in the original Transformer).</span></div>`;
+  }
+  draw();
+})();
+
+/* 3 · RoPE */
+(() => {
+  const theta = 0.5, q0 = [1, 0], k0 = [0.6, 0.8];
+  const rot = (v, p) => [v[0] * Math.cos(p * theta) - v[1] * Math.sin(p * theta), v[0] * Math.sin(p * theta) + v[1] * Math.cos(p * theta)];
+  const score = (i, j) => dot(rot(q0, i), rot(k0, j));
+  const sI = document.getElementById("ropeI"), sJ = document.getElementById("ropeJ"), sO = document.getElementById("ropeOff");
+  const set = (i, j) => { sI.value = Math.max(0, Math.min(15, i)); sJ.value = Math.max(0, Math.min(15, j)); draw(); };
+  document.getElementById("ropeUp").addEventListener("click", () => { if (+sI.value <= 12 && +sJ.value <= 12) set(+sI.value + 3, +sJ.value + 3); });
+  document.getElementById("ropeDown").addEventListener("click", () => { if (+sI.value >= 3 && +sJ.value >= 3) set(+sI.value - 3, +sJ.value - 3); });
+  document.getElementById("ropeReset").addEventListener("click", () => set(5, 3));
+  [sI, sJ].forEach(s => s.addEventListener("input", draw));
+  sO.addEventListener("input", drawDials);
+  function draw() {
+    const i = +sI.value, j = +sJ.value;
+    document.getElementById("ropeIv").textContent = i; document.getElementById("ropeJv").textContent = j;
+    const svg = document.getElementById("ropeSvg"); svg.innerHTML = ""; arrowDefs(svg, "arQ", C.yellow); arrowDefs(svg, "arK", C.blue);
+    const O = 200, S = 150;
+    el("circle", { cx: O, cy: O, r: S, fill: "none", stroke: C.line }, svg);
+    el("line", { x1: O - S - 10, y1: O, x2: O + S + 10, y2: O, stroke: C.line }, svg); el("line", { x1: O, y1: O - S - 10, x2: O, y2: O + S + 10, stroke: C.line }, svg);
+    const tip = v => [O + S * v[0], O - S * v[1]];
+    [[q0, C.yellow], [k0, C.blue]].forEach(([v, col]) => { const [x, y] = tip(v); el("line", { x1: O, y1: O, x2: x, y2: y, stroke: col, "stroke-width": 1.2, "stroke-dasharray": "4 4", opacity: 0.6 }, svg); });
+    const qi = rot(q0, i), kj = rot(k0, j);
+    const aq = Math.atan2(qi[1], qi[0]), ak = Math.atan2(kj[1], kj[0]);
+    const r = 46; let dA = ak - aq; while (dA > Math.PI) dA -= 2 * Math.PI; while (dA < -Math.PI) dA += 2 * Math.PI;
+    el("path", { d: `M ${O + r * Math.cos(aq)} ${O - r * Math.sin(aq)} A ${r} ${r} 0 0 ${dA > 0 ? 0 : 1} ${O + r * Math.cos(aq + dA)} ${O - r * Math.sin(aq + dA)}`, fill: "none", stroke: C.pink, "stroke-width": 2.4 }, svg);
+    [[qi, C.yellow, "arQ", `q at ${i}`], [kj, C.blue, "arK", `k at ${j}`]].forEach(([v, col, mk, name]) => {
+      const [x, y] = tip(v);
+      el("line", { x1: O, y1: O, x2: x, y2: y, stroke: col, "stroke-width": 3.4, "marker-end": `url(#${mk})` }, svg);
+      const far = mk === "arK" && Math.abs(dA) < 0.45 ? 34 : 14;                      // keep the two labels apart when the arrows are close
+      txt(svg, O + (S + far) * v[0], O - (S + far) * v[1] + 5, name, { "font-size": 14, fill: col, "font-family": MONO, "text-anchor": "middle" });
+    });
+    txt(svg, 10, 390, "dashed: before rotation (position 0)", { "font-size": 11.5, fill: C.dim });
+    document.getElementById("ropeStats").innerHTML = `<span>q turned by i·θ = <b>${(i * theta).toFixed(1)}</b> rad</span><span>k turned by j·θ = <b>${(j * theta).toFixed(1)}</b> rad</span><span>i − j = <b>${i - j}</b></span><span>score q · k = <b style="color:${C.pink}">${score(i, j).toFixed(3)}</b></span>`;
+    // heatmap
+    const m = document.getElementById("ropeMap"); m.innerHTML = "";
+    const cs = 21, ox = 50, oy = 46;
+    txt(m, ox + 8 * cs, 18, "key position j →", { "text-anchor": "middle", "font-size": 12, fill: C.blue });
+    txt(m, 14, oy + 8 * cs, "query position i →", { "text-anchor": "middle", "font-size": 12, fill: C.yellow, transform: `rotate(-90 14 ${oy + 8 * cs})` });
+    for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) {
+      const v = score(a, b);
+      const c = el("rect", { x: ox + b * cs, y: oy + a * cs, width: cs - 1, height: cs - 1, fill: v >= 0 ? rgba(C.pink, 0.1 + 0.9 * v) : rgba(C.blue, 0.1 + 0.9 * -v), style: "cursor:pointer" }, m);
+      c.addEventListener("click", () => set(a, b));
+    }
+    for (let a = 0; a < 16; a += 5) { txt(m, ox - 6, oy + a * cs + 15, a, { "text-anchor": "end", "font-size": 10.5, fill: C.dim, "font-family": MONO }); txt(m, ox + a * cs + 10, oy - 6, a, { "text-anchor": "middle", "font-size": 10.5, fill: C.dim, "font-family": MONO }); }
+    el("rect", { x: ox + j * cs - 2, y: oy + i * cs - 2, width: cs + 3, height: cs + 3, fill: "none", stroke: C.yellow, "stroke-width": 2.4 }, m);
+    txt(m, ox, oy + 16 * cs + 22, "pink: positive score · blue: negative · click a cell", { "font-size": 11.5, fill: C.dim });
+  }
+  function drawDials() {
+    const off = Math.round(Math.pow(2, +sO.value) - 1);
+    document.getElementById("ropeOffv").textContent = off;
+    const svg = document.getElementById("ropeDials"); svg.innerHTML = "";
+    [0, 10, 20, 31].forEach((k, n) => {
+      const th = Math.pow(100000, -k / 32), cx = 110 + n * 250, cy = 85, r = 52, a = off * th;
+      el("circle", { cx, cy, r, fill: "none", stroke: C.line, "stroke-width": 1.5 }, svg);
+      el("line", { x1: cx, y1: cy, x2: cx, y2: cy - r, stroke: C.line, "stroke-dasharray": "3 3" }, svg);
+      el("line", { x1: cx, y1: cy, x2: cx + r * Math.sin(a), y2: cy - r * Math.cos(a), stroke: C.orange, "stroke-width": 3, "stroke-linecap": "round" }, svg);
+      const period = 2 * Math.PI / th;
+      txt(svg, cx, cy + r + 24, `pair ${k}: θ = ${th < 0.001 ? th.toExponential(1) : th.toPrecision(2)}`, { "text-anchor": "middle", "font-size": 12.5, fill: C.chalk, "font-family": MONO });
+      txt(svg, cx, cy + r + 42, `one turn every ${period < 1000 ? period.toFixed(0) : Math.round(period).toLocaleString("en")} tokens`, { "text-anchor": "middle", "font-size": 11.5, fill: C.dim });
+    });
+  }
+  draw(); drawDials();
+})();
+
+/* 4 · NoPE: the mask counts */
+(() => {
+  let mask = true; const n = 8, btn = document.getElementById("nopeMask");
+  btn.addEventListener("click", () => { mask = !mask; draw(); });
+  function draw() {
+    btn.setAttribute("aria-pressed", String(mask));
+    const svg = document.getElementById("nopeSvg"); svg.innerHTML = "";
+    const x0 = 60, w = 100, base = 196, H = 140;
+    el("line", { x1: x0 - 10, y1: base, x2: x0 + n * w, y2: base, stroke: C.dim }, svg);
+    for (let i = 0; i < n; i++) {
+      const seen = mask ? i + 1 : n, out = 1 / seen, x = x0 + i * w;
+      el("rect", { x: x + 20, y: base - out * H, width: 50, height: out * H, rx: 3, fill: C.green }, svg);
+      txt(svg, x + 45, base - out * H - 8, `1/${seen} = ${out.toFixed(2)}`, { "text-anchor": "middle", "font-size": 12, "font-family": MONO });
+      txt(svg, x + 45, base + 18, `token ${i}`, { "text-anchor": "middle", "font-size": 12, fill: C.yellow });
+      txt(svg, x + 45, base + 34, `sees ${seen}`, { "text-anchor": "middle", "font-size": 11, fill: C.dim });
+    }
+    txt(svg, 10, 20, mask ? "with the causal mask: the output tells each token where it stands" : "without the mask: every token gets 1/8, the position is gone", { "font-size": 15, fill: mask ? C.chalk : C.pink, "font-family": HAND });
+  }
+  draw();
+})();
+
+/* 5 · many heads: why two heads, on the seven tokens */
+(() => {
+  const { words, Q, K } = TOK, n = words.length;
+  let cur = 5;
+  const mark = tokenButtons("hhRow", i => { cur = i; draw(); });
+  const headA = i => softmax(K.map((k, j) => j > i ? -Infinity : dot(Q[i], k) / 2));              // the content head of Exercise 5
+  const headB = i => softmax(words.map((_, j) => j > i ? -Infinity : -8 * j));                     // a head that looks at the start of the text
+  function draw() {
+    mark(cur);
+    const svg = document.getElementById("hhSvg"); svg.innerHTML = "";
+    const rows = [["head A: content", headA(cur), "looks for the word it belongs to"], ["head B: start", headB(cur), "looks at the first token"]];
+    const x0 = 230, cw = 100;
+    words.forEach((w, j) => txt(svg, x0 + j * cw + cw / 2, 26, w.trim(), { "text-anchor": "middle", "font-size": 14, "font-family": MONO, fill: j === cur ? C.yellow : C.dim, "font-weight": j === cur ? 700 : 400 }));
+    rows.forEach(([name, w, sub], r) => {
+      const y = 60 + r * 90;
+      txt(svg, 10, y + 22, name, { "font-size": 15, "font-weight": 600, fill: C.pink });
+      txt(svg, 10, y + 42, sub.length > 34 ? sub.slice(0, 33) + "…" : sub, { "font-size": 11, fill: C.dim });
+      w.forEach((v, j) => {
+        const masked = j > cur;
+        el("rect", { x: x0 + j * cw + 6, y, width: cw - 12, height: 50, rx: 5, fill: masked ? "none" : rgba(C.pink, 0.06 + 0.94 * v), stroke: C.line }, svg);
+        txt(svg, x0 + j * cw + cw / 2, y + 31, masked ? "—" : v.toFixed(2), { "text-anchor": "middle", "font-size": 13, "font-family": MONO, fill: v > 0.5 ? C.board : C.chalk });
+      });
+    });
+    txt(svg, x0, 242, "each row sums to 1 · — : a later token, hidden by the mask", { "font-size": 11.5, fill: C.dim });
+    const a = headA(cur), b = headB(cur), ia = a.indexOf(Math.max(...a)), ib = b.indexOf(Math.max(...b));
+    document.getElementById("hhSay").textContent = cur === 0
+      ? `${tokName(cur)} is first: it can only look at itself, in every head.`
+      : `${tokName(cur)}: head A puts ${(a[ia] * 100).toFixed(0)} % on "${words[ia].trim()}", head B ${(b[ib] * 100).toFixed(0)} % on "${words[ib].trim()}". One head would have to split one 100 % between the two; two heads each fetch one thing, and W_O combines them.`;
+  }
+  draw();
+})();
+
+/* 6 · residual stream, norm, MLP */
+(() => {
+  const dims = ["number", "ingredient", "temperature", "unit", "position", "temperature value"];
+  const rms = v => { const r = Math.sqrt(v.reduce((s, x) => s + x * x, 0) / v.length); return v.map(x => x / r); };
+  const add = (a, b) => a.map((x, k) => x + b[k]);
+  const x0 = [...TOK.X[5], 0];                                   // the second 40, plus one empty slot
+  const out = TOK.row(5, true).out;                              // what attention fetched: ingredient, temperature, number
+  const dA = [out[2], out[0], out[1], 0, 0, 0];
+  const x1 = add(x0, dA);
+  const dM = [0, 0, 0, 0, 0, 0.8];                                // made up: the MLP turns "a number" + "about temperature" into one new feature
+  const x2 = add(x1, dM);
+  const steps = [
+    ["x: the second 40, from X", x0, C.chalk, "The token's vector as it enters the block: it is a number, at position 5. It does not know yet what it is a number of."],
+    ["RMSNorm(x)", rms(x0), C.dim, "Scaled to a typical size before attention reads it (divide by the root of the mean square). The direction stays the same."],
+    ["attention adds", dA, C.green, "Attention of Exercise 5: the 40 looked mostly at \"temperature\" and fetched \"temperature\". This is added, not written over x."],
+    ["x + attention", x1, C.chalk, "Now the vector says: a number, about temperature. Both pieces of information sit side by side in the same vector."],
+    ["MLP adds", dM, C.orange, "The MLP looks at this one token alone and computes something new from what is there: \"this is a temperature value\", a feature neither part had alone (made up here)."],
+    ["x + attention + MLP → next block", x2, C.chalk, "The result goes on to the next block, which reads the same vector and adds again. After 30 blocks, the last token's vector goes to the output head."],
+  ];
+  let k = 5;
+  document.getElementById("mlpPrev").addEventListener("click", () => { k = Math.max(0, k - 1); draw(); });
+  document.getElementById("mlpNext").addEventListener("click", () => { k = Math.min(steps.length - 1, k + 1); draw(); });
+  function draw() {
+    const svg = document.getElementById("mlpSvg"); svg.innerHTML = "";
+    const cs = 52, ox = 330, oy = 96;
+    dims.forEach((d, j) => { const hx = ox + j * cs + cs / 2, hy = oy - 10; txt(svg, hx, hy, d, { "font-size": 12, fill: C.dim, transform: `rotate(-30 ${hx} ${hy})` }); });
+    steps.forEach(([name, v, col], r) => {
+      const y = oy + r * 46, on = r <= k;
+      const g = el("g", { opacity: on ? 1 : 0.15 }, svg);
+      txt(g, ox - 16, y + 27, name, { "text-anchor": "end", "font-size": 14, fill: r === k ? C.yellow : C.chalk, "font-weight": r === k ? 600 : 400 });
+      if (r === 2 || r === 4) txt(g, ox - 300, y + 27, "+", { "font-size": 24, fill: col });
+      drawGrid(g, ox, y, { rows: 1, cols: 6, cs, color: col, val: (i, j) => v[j], fmt: x => x === 0 ? "0" : x.toFixed(2), dims: false, hl: r === k ? 0 : null, top: 0.8 });
+    });
+    document.getElementById("mlpLabel").textContent = `step ${k + 1} of ${steps.length}`;
+    document.getElementById("mlpSay").textContent = steps[k][3];
+  }
+  draw();
+
+  // the MLP's shape
+  const s = document.getElementById("mlpShape"); arrowDefs(s, "arM2", C.chalk);
+  const mid = 105, hN = 40, hW = 150;
+  const bar = (x, h, w, col, top, bottom) => { el("rect", { x, y: mid - h / 2, width: w, height: h, rx: 4, fill: rgba(col, 0.35), stroke: col }, s); txt(s, x + w / 2, mid - h / 2 - 8, top, { "text-anchor": "middle", "font-size": 13, fill: col, "font-family": MONO }); txt(s, x + w / 2, mid + h / 2 + 18, bottom, { "text-anchor": "middle", "font-size": 12, fill: C.dim }); };
+  bar(40, hN, 40, C.chalk, "576", "one token");
+  el("path", { d: `M 84 ${mid - hN / 2} L 300 ${mid - hW / 2} L 300 ${mid + hW / 2} L 84 ${mid + hN / 2} Z`, fill: rgba(C.green, 0.08), stroke: C.green, "stroke-dasharray": "4 4" }, s);
+  txt(s, 192, mid + 4, "W_gate, W_up", { "text-anchor": "middle", "font-size": 13, fill: C.green });
+  txt(s, 192, mid + 22, "576 × 1536 each", { "text-anchor": "middle", "font-size": 11, fill: C.dim, "font-family": MONO });
+  bar(304, hW, 40, C.green, "1536", "wider");
+  txt(s, 420, mid - 6, "SiLU(gate) ⊙ up", { "text-anchor": "middle", "font-size": 14, fill: C.chalk, "font-family": HAND });
+  txt(s, 420, mid + 14, "switches parts on or off", { "text-anchor": "middle", "font-size": 11, fill: C.dim });
+  bar(500, hW, 40, C.green, "1536", "");
+  el("path", { d: `M 544 ${mid - hW / 2} L 760 ${mid - hN / 2} L 760 ${mid + hN / 2} L 544 ${mid + hW / 2} Z`, fill: rgba(C.green, 0.08), stroke: C.green, "stroke-dasharray": "4 4" }, s);
+  txt(s, 652, mid + 4, "W_down", { "text-anchor": "middle", "font-size": 13, fill: C.green });
+  txt(s, 652, mid + 22, "1536 × 576", { "text-anchor": "middle", "font-size": 11, fill: C.dim, "font-family": MONO });
+  bar(764, hN, 40, C.chalk, "576", "added to x");
+  txt(s, 830, mid - 20, "every token", { "font-size": 14, fill: C.chalk, "font-family": HAND });
+  txt(s, 830, mid, "goes through alone;", { "font-size": 14, fill: C.chalk, "font-family": HAND });
+  txt(s, 830, mid + 20, "no token sees another", { "font-size": 14, fill: C.chalk, "font-family": HAND });
+
+  // parameters
+  const parts = [["embedding", 28.31, C.yellow], ["attention", 26.54, C.pink], ["MLP", 79.63, C.green]];
+  const total = 134.52, btn = document.getElementById("parShow");
+  let shown = false;
+  btn.addEventListener("click", () => { shown = !shown; drawPar(); });
+  function drawPar() {
+    btn.setAttribute("aria-pressed", String(shown));
+    const p = document.getElementById("parSvg"); p.innerHTML = "";
+    if (!shown) { txt(p, 10, 40, "Task 4 counts them; click the button afterwards to compare.", { "font-size": 14, fill: C.dim, "font-family": HAND }); return; }
+    let x = 10; const W = 980;
+    parts.forEach(([name, m, col]) => {
+      const w = m / total * W;
+      el("rect", { x, y: 14, width: w - 3, height: 40, rx: 4, fill: rgba(col, 0.5), stroke: col }, p);
+      txt(p, x + 8, 39, `${m.toFixed(1)} M · ${(m / total * 100).toFixed(0)} %`, { "font-size": 14, "font-family": MONO, "font-weight": 600 });
+      txt(p, x + 8, 76, name, { "font-size": 12.5, fill: col });
+      x += w;
+    });
+    txt(p, 10, 106, "embedding: shared with the output head · attention: W_Q, W_K, W_V, W_O · MLP: W_gate, W_up, W_down · norms 0.04 M · total 134.5 M", { "font-size": 12.5, fill: C.dim });
+  }
+  drawPar();
+})();
+
+/* 7 · heads to look for */
+(() => {
+  const n = 16, numbers = [5, 10];       // columns that stand for example numbers in this made-up prompt
+  const pats = {
+    sink: { say: "Most of every row goes to the first token, whatever that token is.", what: "A head with nothing useful to fetch for a token parks its weight on the first token, whose value adds little. It is called an attention sink (Xiao et al. 2023). Very common.", where: "Task 3(b), the grid \"first token\": bright cells are such heads.", row: i => Array.from({ length: n }, (_, j) => j > i ? 0 : j === 0 ? (i === 0 ? 1 : 0.75) : 0.25 / i) },
+    prev: { say: "Each token looks at the token just before it: a bright line just below the diagonal.", what: "Tells each token what came right before it. Later heads build on this, for example to continue a pattern that appeared earlier. Often in early blocks.", where: "Task 3(b), the grid \"previous token\".", row: i => Array.from({ length: n }, (_, j) => j > i ? 0 : i === 0 ? 1 : j === i - 1 ? 0.8 : 0.2 / i) },
+    numbers: { say: "From the last token, the weight lands on the numbers after the earlier \"Answer:\".", what: "The last token is the \":\" of the final \"Answer:\". A head that looks at what came after the same text earlier is called an induction head (Olsson et al. 2022): here, the example numbers. One way in-context examples get used.", where: "Task 3(b), the grid \"example numbers\", and the coloured prompt in 3(c).", row: i => Array.from({ length: n }, (_, j) => j > i ? 0 : i === n - 1 ? (numbers.includes(j) ? 0.4 : 0.2 / (n - 2)) : (j === 0 ? 0.6 : 0.4 / Math.max(i, 1))) },
+    spread: { say: "The weight is spread evenly over everything the token may see.", what: "An average over the context. Many heads look like this on a given text; not every head has a clear job, and some can be removed with little loss.", where: "Most cells in the three Task 3 grids are dim: these heads.", row: i => Array.from({ length: n }, (_, j) => j > i ? 0 : 1 / (i + 1)) },
+  };
+  let cur = "sink";
+  document.querySelectorAll("[data-pat]").forEach(b => b.addEventListener("click", () => { cur = b.dataset.pat; draw(); }));
+  function draw() {
+    document.querySelectorAll("[data-pat]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.pat === cur)));
+    const svg = document.getElementById("patSvg"); svg.innerHTML = "";
+    const cs = 25, ox = 50, oy = 40, p = pats[cur];
+    txt(svg, ox + n * cs / 2, 20, "token looked at →", { "text-anchor": "middle", "font-size": 12, fill: C.dim });
+    txt(svg, 16, oy + n * cs / 2, "token that looks →", { "text-anchor": "middle", "font-size": 12, fill: C.dim, transform: `rotate(-90 16 ${oy + n * cs / 2})` });
+    for (let i = 0; i < n; i++) {
+      const w = p.row(i);
+      for (let j = 0; j < n; j++) el("rect", { x: ox + j * cs, y: oy + i * cs, width: cs - 2, height: cs - 2, rx: 2, fill: j > i ? "none" : rgba(C.pink, 0.05 + 0.95 * Math.min(1, w[j] / 0.8)), stroke: C.line, "stroke-width": 0.7 }, svg);
+    }
+    if (cur === "numbers") {
+      el("rect", { x: ox - 3, y: oy + (n - 1) * cs - 3, width: n * cs + 4, height: cs + 4, rx: 4, fill: "none", stroke: C.yellow, "stroke-width": 2 }, svg);
+      numbers.forEach(j => txt(svg, ox + j * cs + cs / 2, oy + n * cs + 16, "1.33", { "text-anchor": "middle", "font-size": 10, fill: C.green, "font-family": MONO }));
+      txt(svg, ox + n * cs - 4, oy + n * cs + 32, "last token: \":\"", { "text-anchor": "end", "font-size": 11, fill: C.yellow });
+    }
+    document.getElementById("patSay").textContent = p.say;
+    document.getElementById("patExplain").innerHTML = `<dt>what it does</dt><dd>${p.what}</dd><dt>where in Task 3</dt><dd>${p.where}</dd>`;
+  }
+  draw();
+})();
+
+/* 5b · many heads in SmolLM2 (made-up maps, shape only) */
+(() => {
+  const B = 30, H = 9, n = 12;
+  const grid = document.getElementById("hdGrid");
+  let cur = [14, 3];
+  function rng(seed) { let s = seed || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 10000) / 10000; }; }
+  function draw() {
+    grid.innerHTML = "";
+    const cw = 15, ch = 28, ox = 56, oy = 26;
+    txt(grid, ox + B * cw / 2, 14, "block 0 … 29", { "text-anchor": "middle", "font-size": 12, fill: C.dim });
+    txt(grid, 14, oy + H * ch / 2, "head 0 … 8", { "text-anchor": "middle", "font-size": 12, fill: C.dim, transform: `rotate(-90 14 ${oy + H * ch / 2})` });
+    for (let b = 0; b < B; b++) for (let h = 0; h < H; h++) {
+      const on = b === cur[0] && h === cur[1];
+      const r = el("rect", { x: ox + b * cw, y: oy + h * ch, width: cw - 3, height: ch - 3, rx: 2, fill: on ? C.yellow : rgba(C.pink, 0.3), stroke: on ? C.yellow : "none", style: "cursor:pointer" }, grid);
+      r.addEventListener("click", () => { cur = [b, h]; draw(); });
+    }
+    txt(grid, ox, oy + H * ch + 24, "each cell: one head = its own three matrices = one n × n map", { "font-size": 14, fill: C.chalk, "font-family": HAND });
+    txt(grid, ox, oy + H * ch + 46, "the vectors pass through block 0 first, block 29 last", { "font-size": 12, fill: C.dim });
+    const svg = document.getElementById("hdMap"); svg.innerHTML = "";
+    const r = rng(cur[0] * 97 + cur[1] * 13 + 1), s = 22, o = 22;
+    const sharp = 0.5 + 6 * r(), back = Math.floor(r() * 4);          // each made-up head prefers a different distance
+    for (let i = 0; i < n; i++) {
+      const w = softmax(Array.from({ length: i + 1 }, (_, j) => -sharp * Math.abs(i - j - back) / 3 + 1.5 * r()));
+      for (let j = 0; j < n; j++) el("rect", { x: o + j * s, y: o + i * s, width: s - 2, height: s - 2, rx: 2, fill: j <= i ? rgba(C.pink, 0.06 + 0.94 * w[j]) : "none", stroke: C.line, "stroke-width": 0.8 }, svg);
+    }
+    txt(svg, o, 14, "token looked at →", { "font-size": 11.5, fill: C.dim });
+    document.getElementById("hdLabel").textContent = `Block ${cur[0]}, head ${cur[1]}: attention[${cur[0]}, ${cur[1]}] is one n × n map (made up here).`;
+    drawFlow();
+  }
+  /* one block: X goes into all 9 heads, the 9 outputs are glued together and multiplied by W_O */
+  function drawFlow() {
+    const svg = document.getElementById("hdFlow"); svg.innerHTML = ""; arrowDefs(svg, "arF", C.dim);
+    const sel = cur[1], cs = 9;
+    txt(svg, 14, 26, `one block (block ${cur[0]}), all 9 heads`, { "font-size": 18, "font-family": HAND, fill: C.chalk });
+    const xX = 430, yX = 30;
+    drawGrid(svg, xX, yX, { rows: 4, cols: 14, cs, color: C.chalk, name: null, dims: false, val: () => 0.6, top: 0.3 });
+    label(svg, xX - 30, yX + 24, "X", { fill: C.chalk });
+    txt(svg, xX + 14 * cs + 12, yX + 22, "n × 576", { "font-size": 12, fill: C.dim, "font-family": MONO });
+    const bw = 100, gap = 9, x0 = (1000 - 9 * bw - 8 * gap) / 2, by = 110, bh = 170;
+    for (let h = 0; h < 9; h++) {
+      const bx = x0 + h * (bw + gap), on = h === sel;
+      el("line", { x1: xX + 7 * cs, y1: yX + 4 * cs + 4, x2: bx + bw / 2, y2: by - 4, stroke: on ? C.yellow : C.line, "stroke-width": on ? 1.6 : 1, "marker-end": "url(#arF)" }, svg);
+      el("rect", { x: bx, y: by, width: bw, height: bh, rx: 8, fill: on ? rgba(C.yellow, 0.08) : "none", stroke: on ? C.yellow : C.line, "stroke-width": on ? 2.4 : 1.2 }, svg);
+      txt(svg, bx + bw / 2, by + 20, `head ${h}`, { "text-anchor": "middle", "font-size": 13, "font-weight": 600, fill: on ? C.yellow : C.chalk });
+      [["Q", C.yellow], ["K", C.blue], ["V", C.green]].forEach(([m, col], k) => {
+        const wx = bx + 14 + k * 26;
+        el("rect", { x: wx, y: by + 32, width: 18, height: 40, fill: rgba(col, on ? 0.45 : 0.22), stroke: col, "stroke-width": 1 }, svg);
+        label(svg, wx + 9, by + 88, "W_" + m, { "font-size": 11, "font-weight": 500, fill: col });
+      });
+      txt(svg, bx + bw / 2, by + 110, "the 3 lines", { "text-anchor": "middle", "font-size": 12, fill: C.pink, "font-family": HAND });
+      drawGrid(svg, bx + bw / 2 - 1.5 * cs * 1.2, by + 120, { rows: 4, cols: 3, cs: cs * 1.2, color: C.green, dims: false, val: (i, j) => 0.3 + 0.7 * ((h * 7 + i * 3 + j) % 5) / 4, top: on ? 0.8 : 0.45 });
+      label(svg, bx + bw / 2 + 2.2 * cs * 1.2, by + 146, "Z_" + h, { "font-size": 13, "font-weight": 500, fill: C.green, "text-anchor": "start" });
+    }
+    txt(svg, 14, by + bh + 28, "each head: n × 64", { "font-size": 12, fill: C.dim, "font-family": MONO });
+    // concatenate, times W_O
+    const cy = by + bh + 58, segW = 3 * cs, cx = 130;
+    txt(svg, cx - 12, cy + 22, "concatenate", { "text-anchor": "end", "font-size": 15, "font-family": HAND, fill: C.chalk });
+    for (let h = 0; h < 9; h++) {
+      const on = h === sel;
+      drawGrid(svg, cx + h * segW, cy, { rows: 4, cols: 3, cs, color: C.green, dims: false, val: (i, j) => 0.3 + 0.7 * ((h * 7 + i * 3 + j) % 5) / 4, top: on ? 0.85 : 0.35 });
+      el("line", { x1: x0 + h * (bw + gap) + bw / 2, y1: by + bh + 2, x2: cx + h * segW + segW / 2, y2: cy - 4, stroke: on ? C.yellow : C.line, "stroke-width": on ? 1.6 : 0.8 }, svg);
+    }
+    txt(svg, cx + 9 * segW / 2, cy + 4 * cs + 18, "n × 576  (9 × 64 = 576)", { "text-anchor": "middle", "font-size": 12, fill: C.dim, "font-family": MONO });
+    let x = cx + 9 * segW + 26;
+    txt(svg, x, cy + 24, "×", { "font-size": 22, fill: C.dim }); x += 26;
+    drawGrid(svg, x, cy - 8, { rows: 6, cols: 6, cs, color: C.chalk, dims: false, val: (i, j) => ((i * 5 + j * 3) % 7) / 6, top: 0.35 });
+    label(svg, x + 27, cy - 16, "W_O", { "font-size": 14, fill: C.chalk });
+    txt(svg, x + 27, cy + 62, "576 × 576", { "text-anchor": "middle", "font-size": 12, fill: C.dim, "font-family": MONO });
+    x += 6 * cs + 22;
+    txt(svg, x, cy + 24, "=", { "font-size": 22, fill: C.dim }); x += 26;
+    drawGrid(svg, x, cy, { rows: 4, cols: 14, cs, color: C.chalk, dims: false, val: (i, j) => ((i * 3 + j) % 6) / 5, top: 0.4 });
+    txt(svg, x + 7 * cs, cy + 4 * cs + 18, "n × 576", { "text-anchor": "middle", "font-size": 12, fill: C.dim, "font-family": MONO });
+    txt(svg, x + 14 * cs + 20, cy + 14, "added to X,", { "font-size": 16, "font-family": HAND, fill: C.chalk });
+    txt(svg, x + 14 * cs + 20, cy + 36, "then the MLP", { "font-size": 16, "font-family": HAND, fill: C.chalk });
+  }
+  draw();
+})();
+
+</script>
+<script>
+/* lecture navigation: ← / → or PageUp / PageDown jump between sketches (ignored while on a slider) */
+(() => {
+  const stops = [document.querySelector("header"), ...document.querySelectorAll("section")];
+  const current = () => { let best = 0; stops.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.35) best = i; }); return best; };
+  document.addEventListener("keydown", e => {
+    if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+    const next = ["ArrowRight", "PageDown"].includes(e.key), prev = ["ArrowLeft", "PageUp"].includes(e.key);
+    if (!next && !prev) return;
+    e.preventDefault();
+    stops[Math.max(0, Math.min(stops.length - 1, current() + (next ? 1 : -1)))].scrollIntoView({ block: "start" });
+  });
+})();
+</script>
+<div class="keyhint">← / → next sketch</div>
+</body>
+</html>

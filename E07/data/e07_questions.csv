@@ -1,0 +1,9 @@
+kind,question,truth
+one test,"What is the stress at break of C017-2, in MPa?",7.16
+one test,What is the stretch at break of C112-1?,5.4
+one test,"What is P3 of C045-3, in MPa?",2.028
+one test,"What is the stress at break, in MPa, of the specimen of C017 that was tested at 0 °C?",4.58
+specimens,Which specimen of C150 reached the highest stress at break? Answer with its test id.,C150-1
+specimens,What is the mean stretch at break of the three specimens of C203?,8.611
+recipe,"How much crosslinker (sulfur, in phr) does compound C088 contain?",2.25
+chemistry,"What is the molar mass of isoprene, the monomer of natural rubber, in g/mol?",68.12

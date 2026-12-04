@@ -1,0 +1,12 @@
+# LLMs for Physical Systems (LLM4PS), WiSe 2026/27: the course environment for conda users
+# (Anaconda, Miniconda, Miniforge). Keep this file next to requirements.txt and constraints.txt, then:
+#     conda env create -f environment.yml
+#     conda activate llm4ps
+name: llm4ps
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - -r requirements.txt

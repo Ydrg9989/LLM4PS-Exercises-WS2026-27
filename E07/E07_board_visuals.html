@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E7 Board Visuals</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same board as Exercises 4 to 6. Chalk colours for meaning in Exercise 7:
+   yellow = what the model writes, blue = what our code writes, green = data and tools, pink = probabilities and cost. */
+:root {
+  --board: #1f2c28;
+  --panel: #263631;
+  --line: #3b4f48;
+  --chalk: #ecebe2;
+  --dim: #a7b4ad;
+  --yellow: #f1d47a;
+  --blue: #93c6e6;
+  --pink: #f0a7a2;
+  --orange: #f2b47a;
+  --green: #a9d8a1;
+  --hand: "Kalam", "Comic Sans MS", cursive;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body { background: var(--board); color: var(--chalk); font-family: var(--body); font-size: 17px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+header { display: grid; gap: 6px; padding-bottom: 18px; border-bottom: 2px dashed var(--line); }
+h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--dim); max-width: 75ch; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
+nav a { color: var(--blue); text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 30px; border-bottom: 2px dashed var(--line); min-height: 92vh; align-content: start; scroll-margin-top: 8px; }
+.sec-head { display: grid; gap: 4px; }
+.station { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+h2 { font-family: var(--hand); font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; margin: 0; line-height: 1.15; text-wrap: balance; }
+.lead { margin: 0; color: var(--dim); max-width: 80ch; }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; display: grid; gap: 12px; min-width: 0; }
+.say { border-left: 3px solid var(--pink); padding: 4px 0 4px 12px; color: var(--chalk); font-family: var(--hand); font-size: 19px; line-height: 1.35; }
+.note { font-size: 15px; color: var(--dim); margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: 500 15px var(--body); color: var(--chalk); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+button:hover { border-color: var(--dim); }
+button[aria-pressed="true"] { background: var(--chalk); color: var(--board); border-color: var(--chalk); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+label { font-size: 15px; color: var(--dim); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+svg { width: 100%; height: auto; display: block; font-family: var(--body); fill: var(--chalk); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--dim); font-weight: 500; }
+.kpis { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--dim); }
+.kpis b { color: var(--chalk); font-family: var(--mono); font-weight: 500; }
+.two { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.q { color: var(--yellow); } .k { color: var(--blue); } .v { color: var(--green); } .w { color: var(--pink); }
+.formula { font-family: var(--mono); font-size: 16px; background: var(--board); border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+footer { padding-top: 22px; color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+footer a, .lead a, .note a { color: var(--blue); }
+table.plain td, table.plain th { text-align: left; white-space: normal; }
+.real { border: 1.5px dashed var(--pink); border-radius: 8px; padding: 8px 14px; display: grid; gap: 6px; }
+.real b.tag { font-family: var(--hand); font-size: 18px; color: var(--pink); font-weight: 400; }
+.keyhint { position: fixed; right: 14px; bottom: 10px; font-size: 13px; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style>
+/* Exercise 7 additions */
+.board-h { font-family: var(--hand); font-size: 22px; color: var(--yellow); margin: 10px 0 0; font-weight: 700; }
+.gen { font-family: var(--mono); font-size: 20px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 40px; }
+.gen span { padding: 2px 6px; border-radius: 4px; border: 1.5px solid var(--yellow); white-space: pre; }
+.gen span.next { border-style: dashed; color: var(--dim); border-color: var(--dim); }
+.cand td { padding: 4px 8px; }
+.cand td.tok { font-family: var(--mono); white-space: pre; }
+.cand tr.bad td { color: var(--dim); opacity: .55; }
+.cand tr.bad td.tok { text-decoration: line-through; }
+.cand tr.pick td.tok { color: var(--yellow); font-weight: 600; }
+.cand .barbox { width: 100%; min-width: 120px; text-align: left; }
+.cand .bar { display: inline-block; height: 14px; background: var(--pink); border-radius: 2px; vertical-align: middle; }
+.msgs { display: grid; gap: 10px; }
+.msg { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--board); display: grid; gap: 4px; }
+.msg.model { border-color: var(--yellow); }
+.msg.code { border-color: var(--blue); }
+.msg.run { border-color: var(--green); border-style: dashed; background: none; }
+.msg .who { font-size: 12px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.msg.model .who { color: var(--yellow); } .msg.code .who { color: var(--blue); } .msg.run .who { color: var(--green); }
+.msg pre { margin: 0; font: 15px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.msg .str { background: rgba(240,167,162,.18); outline: 1.5px dashed var(--pink); border-radius: 3px; }
+.msg .hint { font-size: 13px; color: var(--pink); font-family: var(--hand); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.col { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 6px; align-content: start; }
+.col h3 { font-family: var(--hand); font-size: 24px; margin: 0; }
+.col ul { margin: 0; padding-left: 20px; }
+.col.model { border-color: var(--yellow); } .col.model h3 { color: var(--yellow); }
+.col.code { border-color: var(--blue); } .col.code h3 { color: var(--blue); }
+.col.prov { border-color: var(--green); } .col.prov h3 { color: var(--green); }
+.flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .flows { grid-template-columns: minmax(0, 1fr); } }
+.flows h3 { font-size: 20px; }
+.flows ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 15.5px; }
+.verdict { font-family: var(--hand); font-size: 22px; }
+.ok { color: var(--green); } .no { color: var(--pink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.cards button { text-align: left; border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; font-weight: 400; }
+.cards button b { font-family: var(--hand); font-size: 19px; color: var(--pink); font-weight: 400; }
+.cards button span { color: var(--green); font-size: 15px; }
+.cards button[aria-pressed="true"] { background: rgba(169,216,161,.12); color: var(--chalk); border-color: var(--green); }
+.card { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; align-content: start; font-size: 15px; }
+.card b { font-family: var(--hand); font-size: 19px; color: var(--green); font-weight: 400; }
+.card small { color: var(--dim); }
+.tl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+.tl::before { content: ""; position: absolute; left: 8%; right: 8%; top: 13px; border-top: 2px solid var(--line); }
+.tl button { border: 0; background: none; display: grid; justify-items: center; gap: 4px; padding: 0 4px; position: relative; color: var(--dim); font-size: 13px; line-height: 1.3; text-align: center; }
+.tl button i { width: 14px; height: 14px; border-radius: 50%; background: var(--board); border: 2px solid var(--yellow); margin-top: 6px; }
+.tl button[aria-pressed="true"] { background: none; color: var(--chalk); }
+.tl button[aria-pressed="true"] i { background: var(--yellow); }
+.tl button em { font-style: normal; font-family: var(--mono); color: var(--yellow); }
+@media (max-width: 700px) { .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; } .tl::before { display: none; } }
+pre.tpl { margin: 0; font: 14px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; background: var(--board); border-radius: 8px; padding: 12px 14px; }
+pre.tpl .r { border-radius: 3px; }
+pre.tpl.focus, pre.tpl.focus .sp { color: rgba(236,235,226,.25); }
+pre.tpl.focus .tc { color: inherit; background: none; outline: 0; }
+pre.tpl.focus .r.on { color: var(--chalk); }
+pre.tpl.focus .r.on .tc { background: rgba(241,212,122,.45); outline: 1.5px solid var(--yellow); }
+pre.tpl .r1.on { background: rgba(169,216,161,.14); } pre.tpl .r2.on { background: rgba(241,212,122,.16); } pre.tpl .r3.on { background: rgba(147,198,230,.16); }
+pre.tpl .sp { color: var(--pink); }
+pre.tpl .tc { color: var(--chalk); background: rgba(241,212,122,.45); outline: 1.5px solid var(--yellow); border-radius: 3px; }
+.pipe { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.pipe div { flex: 1 1 170px; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14.5px; }
+.pipe div b { color: var(--yellow); font-family: var(--mono); }
+.pipe .arrow { flex: 0 0 auto; border: 0; padding: 0; align-self: center; color: var(--dim); font-size: 22px; }
+.facts { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Give the model hands, in chalk</h1>
+  <p>Interactive sketches for Exercise 7: structured output and tool calls. <span class="q">Yellow</span> is what the model writes (tokens, tool calls), <span class="k">blue</span> what our code writes (the question, tool results), <span class="v">green</span> our data and tools, <span class="w">pink</span> probabilities and cost. Everything runs in the browser; no model is called. Numbers marked <span class="w">"toy"</span> or "made up" are invented to show the idea.</p>
+  <p class="say">Question of the day: can a model answer a question whose answer is in our raw data, and nowhere else?</p>
+  <nav aria-label="Sections">
+    <a href="#zoom">1 · Zoom out</a><a href="#why">2 · What a model alone cannot do</a><a href="#json">3 · JSON is tokens too</a><a href="#toolcall">4 · One tool call</a><a href="#inside">5 · What the model really sees</a><a href="#threeways">6 · Three ways to know our data</a><a href="#whoruns">7 · Who runs what</a>
+  </nav>
+</header>
+
+<!-- 1 -->
+<section id="zoom">
+  <div class="sec-head"><span class="station">Zoom out</span><h2>The model is one box</h2>
+  <p class="lead">Exercises 4 to 6 opened the model: tokens, probabilities, attention, 30 blocks. Today we close it again. It is one box: tokens in, tokens out. What it can do for us depends on what we connect around it. Click a part.</p></div>
+  <div class="stage">
+    <svg id="zoomSvg" viewBox="0 0 1000 440" role="img" aria-label="The model as one box, with parts around it"></svg>
+    <div id="zoomText" class="say" aria-live="polite"></div>
+    <p class="note">After the "augmented LLM" figure in Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> (2024).</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="why">
+  <div class="sec-head"><span class="station">Why tool calling</span><h2>What a model alone cannot do</h2>
+  <p class="lead">A model is a frozen function of its training text. It stops at a date, it has never seen our files, it does arithmetic token by token, and it cannot act. Each limit has a tool that removes it. Click a limit.</p></div>
+  <div class="stage">
+    <div class="cards" id="whyCards"></div>
+    <div id="whySay" class="say" aria-live="polite"></div>
+    <h3 class="board-h">Tools in science</h3>
+    <div class="cards">
+      <div class="card"><b>ChemCrow</b>An LLM with 18 chemistry tools (RDKit, literature search, reaction prediction) planned syntheses and ran them on a cloud lab.<small>Bran et al., Nature Machine Intelligence 2024</small></div>
+      <div class="card"><b>Coscientist</b>An LLM searched the documentation of lab hardware and drove liquid-handling robots through their API to run experiments.<small>Boiko et al., Nature 2023</small></div>
+      <div class="card"><b>Our lab, today</b><span>Our <span class="num">measure</span> on the raw curves of the tensile tester, PubChem for our chemicals, a web search for the standards. Next could be a hyperelastic fit or a FEM simulation.</span><small>Tasks 2 and 3</small></div>
+      <div class="card"><b>Not everywhere</b>Tools help on specialised tasks (synthesis planning, exact computation, data lookup), but not on exam-style questions the model already knows how to answer.<small>ChemToolAgent, Yu et al. 2024 · Task 4: the isoprene question</small></div>
+    </div>
+    <h3 class="board-h">Why tools</h3>
+    <div class="scroll"><table class="plain">
+      <thead><tr><th>advantage</th><th>what it means</th><th>in our lab</th></tr></thead>
+      <tbody>
+        <tr><td class="v">fresh</td><td>newer than the training data</td><td>a standard revised after the model was trained (Task 3(a): ISO 37)</td></tr>
+        <tr><td class="v">private</td><td>data the model never saw</td><td>our 720 raw curves</td></tr>
+        <tr><td class="v">exact</td><td>our function computes; the model does not</td><td>the stress at break from 161 raw readings</td></tr>
+        <tr><td class="v">cheap</td><td>only the result enters the prompt</td><td>Task 4: tools vs raw data</td></tr>
+        <tr><td class="v">checkable</td><td>every call is logged with its arguments</td><td>the trace of Task 3</td></tr>
+        <tr><td class="v">able to act</td><td>the result is a change, not only text</td><td>start a test, order a fit</td></tr>
+      </tbody></table></div>
+    <p class="note"><b class="w">The price.</b> More requests and more waiting; the model can pick the wrong tool or the wrong arguments; and every tool is a permission (sketch 7).</p>
+    <h3 class="board-h">How it got here</h3>
+    <div class="tl" id="whyTl"></div>
+    <div id="whyTlSay" class="say" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="json">
+  <div class="sec-head"><span class="station">Structured output</span><h2>JSON is tokens too</h2>
+  <p class="lead">The model still writes one token at a time, as in Exercise 4. <b>Schema off</b>: we send no schema, and the model picks from all its candidates. <b>Schema on</b>: we send the schema with <span class="num">response_format</span>, and at every step the provider removes the candidates that would break it (score −∞). The model itself is the same in both. Press "next token", then switch the schema off and on.</p></div>
+  <div class="stage">
+    <div class="formula">JSON Schema in five words: <b>type</b> · <b>properties</b> · <b>required</b> · <b>enum</b> · <b>null</b><br>request: "Need the breaking stress for compound 88, second sample."<br>schema: {"compound_id": string, "specimen": integer | null, "quantity": "P3_MPa" | "stress_at_break_MPa" | "stretch_at_break"}, all required, no other keys</div>
+    <div class="controls">
+      <button type="button" id="jsNext">next token</button><button type="button" id="jsBack">restart</button>
+      <span style="width:12px"></span>
+      <button type="button" id="jsOn" aria-pressed="true">schema on</button><button type="button" id="jsOff" aria-pressed="false">schema off</button>
+    </div>
+    <div class="gen" id="jsGen" aria-live="polite"></div>
+    <div class="two">
+      <div class="scroll"><table class="cand" id="jsTable"></table></div>
+      <div style="display:grid; gap:10px; align-content:start">
+        <div id="jsSay" class="say" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="formula">invalid token → score −∞ → probability e<sup>−∞</sup> = 0 → softmax over the rest &nbsp;·&nbsp; the causal mask of Exercise 5 did the same</div>
+    <p class="note">The same schema also describes the arguments of a tool (sketch 4): <b>a tool call is a form the model fills in, plus a name.</b> With <span class="num">"strict": true</span> in the tool's description, the provider holds the arguments to the schema in the same way.</p>
+    <div class="real"><div><b class="tag">Made-up numbers.</b> A real model scores about 150 000 candidate tokens at every step; here are five of them, with invented probabilities, to show the mechanism. The row of written pieces always follows the schema path, so that you can compare the two settings step by step. The provider does the masking on its side; you only see the finished JSON.</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="toolcall">
+  <div class="sec-head"><span class="station">Tool calling</span><h2>One tool call, message by message</h2>
+  <p class="lead">The model cannot open our files or run our code. It can only write a request: the name of a tool and its arguments. Our code runs the tool and sends the result back as a new message. Press "next message".</p></div>
+  <div class="stage">
+    <div class="controls"><button type="button" id="tcNext">next message</button><button type="button" id="tcBack">restart</button></div>
+    <div class="two">
+      <div class="msgs" id="tcMsgs" aria-live="polite"></div>
+      <div style="display:grid; gap:10px; align-content:start">
+        <div id="tcSay" class="say" aria-live="polite"></div>
+        <svg id="tcBars" viewBox="0 0 360 170" role="img" aria-label="What each request sends"></svg>
+        <p class="note">Every request sends the whole message list again, and the tool descriptions with it. Each request is paid again (toy token counts).</p>
+        <p class="note">The arguments are the form of sketch 3: compound, specimen, quantity. The tool's <span class="num">parameters</span> are that same JSON schema.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="inside">
+  <div class="sec-head"><span class="station">Inside a tool call</span><h2>What the model really sees</h2>
+  <p class="lead">The API shows <span class="num">tools</span> and <span class="num">tool_calls</span> as JSON fields. The model still reads and writes one stream of tokens. A chat template turns everything into text. After pretraining, the model was fine-tuned on many such conversations, so it learned when to write a call and in which format. The provider's server spots that format in the output and hands it to us as <span class="num">tool_calls</span>.</p></div>
+  <div class="stage">
+    <div class="controls" id="inBtns"></div>
+    <div class="two">
+<pre class="tpl" id="inTpl"><span class="sp">&lt;|im_start|&gt;</span>system
+You are Qwen, created by Alibaba Cloud. You are a helpful assistant.
+
+<span class="r r1"># Tools
+
+You may call one or more functions to assist with the user query.
+
+You are provided with function signatures within &lt;tools&gt;&lt;/tools&gt; XML tags:
+&lt;tools&gt;
+{"type": "function", "function": {"name": "measure", "description": "One quantity of the tensile tests of one compound of our lab, computed from the raw machine readings: P3 (nominal stress at stretch 3, MPa), stress at break (MPa) or stretch at break. Returns one row per specimen, with the test temperature.", "parameters": {"type": "object", "properties": {"compound_id": {"type": "string", "description": "e.g. C017"}, "specimen": {"type": ["integer", "null"], "description": "1, 2 or 3; null for all three"}, "quantity": {"type": "string", "enum": ["P3_MPa", "stress_at_break_MPa", "stretch_at_break"]}}, "required": ["compound_id", "specimen", "quantity"], "additionalProperties": false}}}
+&lt;/tools&gt;
+
+For each function call, return a json object with function name and arguments within &lt;tool_call&gt;&lt;/tool_call&gt; XML tags:
+&lt;tool_call&gt;
+{"name": &lt;function-name&gt;, "arguments": &lt;args-json-object&gt;}
+&lt;/tool_call&gt;</span><span class="sp">&lt;|im_end|&gt;</span>
+<span class="sp">&lt;|im_start|&gt;</span>user
+What is the stress at break of C017-2, in MPa?<span class="sp">&lt;|im_end|&gt;</span>
+<span class="sp">&lt;|im_start|&gt;</span>assistant
+<span class="r r2"><span class="tc">&lt;tool_call&gt;</span>
+{"name": "measure", "arguments": {"compound_id": "C017", "specimen": 2, "quantity": "stress_at_break_MPa"}}
+<span class="tc">&lt;/tool_call&gt;</span></span><span class="sp">&lt;|im_end|&gt;</span>
+<span class="sp">&lt;|im_start|&gt;</span>user
+<span class="r r3">&lt;tool_response&gt;
+[{"test_id": "C017-2", "temperature_C": 23.0, "stress_at_break_MPa": 7.16}]
+&lt;/tool_response&gt;</span><span class="sp">&lt;|im_end|&gt;</span>
+<span class="sp">&lt;|im_start|&gt;</span>assistant
+</pre>
+      <div style="display:grid; gap:10px; align-content:start; min-width:0">
+        <div id="inSay" class="say" aria-live="polite"></div>
+        <ul class="facts">
+          <li><span class="q">&lt;tool_call&gt;</span> is one special token (id 151657), and so is <span class="q">&lt;/tool_call&gt;</span> (151658): starting a call is one next-token choice, with a probability like any other (sketch 3).</li>
+          <li><span class="k">&lt;tool_response&gt;</span> is ordinary text, 4 tokens. Our result goes back in as a user turn.</li>
+          <li>The tool description sits in the system prompt: it costs tokens in every request, and the model reads it like any prompt.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pipe">
+      <div><b>1</b> our JSON: <span class="num">tools</span>, <span class="num">messages</span></div><div class="arrow">→</div>
+      <div><b>2</b> chat template → one long text</div><div class="arrow">→</div>
+      <div><b>3</b> the model writes tokens; it writes <span class="q num">&lt;tool_call&gt;</span></div><div class="arrow">→</div>
+      <div><b>4</b> the server parses that JSON into <span class="num">tool_calls</span> and stops generating</div>
+    </div>
+    <div class="real"><div><b class="tag">Real, not toy.</b> Qwen2.5-0.5B-Instruct's chat template, rendered with <span class="num">transformers</span> <span class="num">apply_chat_template</span> (410 tokens). Other families use other markers: Llama 3.1, Mistral, GPT and Claude each have their own format. The hosted models hide it; the idea is the same. With strict schemas the provider can also constrain the arguments token by token (sketch 3).</div></div>
+    <h3 class="board-h">How the model learned to write this</h3>
+    <div class="pipe">
+      <div><b>1</b> pretraining: code, JSON and API docs, but no calling protocol</div><div class="arrow">→</div>
+      <div><b>2</b> a format: special tokens such as <span class="q num">&lt;tool_call&gt;</span> and a chat template</div><div class="arrow">→</div>
+      <div><b>3</b> fine-tuning on many conversations with tool calls, also ones where no call is right; the loss counts only what the assistant writes</div><div class="arrow">→</div>
+      <div><b>4</b> rewards: a call that runs and leads to the right answer</div>
+    </div>
+    <p class="note">So the model knows when to call from two things only: the conversations it was trained on, and the tool descriptions in this prompt. Public examples of such training data: ToolBench (Qin et al. 2023), APIGen (Liu et al. 2024), where every generated call is executed and checked. Toolformer (Schick et al. 2023) let a model insert API calls into text and kept the ones that made the next words easier to predict.</p>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="threeways">
+  <div class="sec-head"><span class="station">Why tools at all</span><h2>Three ways to know our data</h2>
+  <p class="lead">The question: <b>"What is the stress at break of C017-2?"</b> The answer is only in our raw data. The machine recorded 161 readings of the force F for this specimen; dividing each by the cross-section, width × thickness = 6 mm × 2.07 mm, gives 161 nominal stresses, and the highest of them is the stress at break: 7.16 MPa. Three ways to ask the model.</p></div>
+  <div class="stage">
+    <div class="controls" id="twBtns"></div>
+    <div class="two">
+      <div id="twPanel" style="display:grid; gap:10px; min-width:0"></div>
+      <div style="display:grid; gap:6px; min-width:0">
+        <svg id="twBars" viewBox="0 0 380 200" role="img" aria-label="Tokens sent, on a log scale"></svg>
+        <p class="note">Tokens sent per question, log scale.</p>
+      </div>
+    </div>
+    <div class="real"><div><b class="tag">Illustration.</b> These answers and token counts are made up to show the idea; 88.9 N is the real largest force of C017-2. Your own numbers come in Task 4.</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="whoruns">
+  <div class="sec-head"><span class="station">Who runs what</span><h2>The model writes, someone else runs</h2>
+  <p class="lead">A tool call looks as if the model did something. It did not: it wrote text in a fixed form. Someone else runs the tool: our code, or the provider.</p></div>
+  <div class="stage">
+    <div class="cols">
+      <div class="col model"><h3>the model</h3><ul>
+        <li>writes text</li>
+        <li>writes a request: a tool name and its arguments, as a JSON string</li>
+        <li>reads the result we send back, and writes the answer</li>
+        <li>sees only the messages and the tool descriptions</li>
+      </ul></div>
+      <div class="col code"><h3>our code</h3><ul>
+        <li>decides which tools exist and how they are described</li>
+        <li>can check the arguments</li>
+        <li>runs the function, on our laptop</li>
+        <li>sends back the result as a <span class="num">tool</span> message</li>
+        <li>can refuse, and decides when to stop</li>
+        <li>today: <span class="num">measure</span>, <span class="num">get_compound</span>, and PubChem behind its web API</li>
+      </ul></div>
+      <div class="col prov"><h3>the provider</h3><ul>
+        <li>runs its server tools inside one request</li>
+        <li>today: web search (OpenRouter)</li>
+        <li>we see the answer and its sources, and pay for the search</li>
+        <li>we cannot check each step, nor change the tool</li>
+      </ul></div>
+    </div>
+    <h3 class="board-h">Step by step</h3>
+    <div class="flows">
+      <div class="col code"><h3>our tool: two requests, the loop is in our code</h3><ol>
+        <li><b>our code</b> sends request 1: the messages and the description of <span class="num">measure</span></li>
+        <li><b>the model</b> writes <span class="q num">&lt;tool_call&gt;</span> measure(...); <b>the provider</b> stops it and returns <span class="num">tool_calls</span>. Nothing has run.</li>
+        <li><b>our code</b> runs <span class="num">measure</span> on your laptop: 7.16</li>
+        <li><b>our code</b> sends request 2: the whole list and a <span class="num">tool</span> message</li>
+        <li><b>the model</b> writes "7.16 MPa"</li>
+      </ol></div>
+      <div class="col prov"><h3>a server tool: one request, the loop is at the provider</h3><ol>
+        <li><b>our code</b> sends one request with <span class="num">openrouter:web_search</span></li>
+        <li><b>the model</b> writes a search call</li>
+        <li><b>the provider</b> runs the search itself and hands the results to the model, maybe several rounds</li>
+        <li><b>the model</b> writes the answer</li>
+        <li><b>the provider</b> returns the answer, its sources and a cost that includes the search</li>
+      </ol></div>
+    </div>
+    <p class="note"><b>MCP</b> (2024) is a standard to plug a ready-made tool server, for example for PubChem or the Materials Project, into any app. The server runs the tool; for the model nothing changes: a name, a description, arguments.</p>
+    <div class="say">The model never runs anything. Every tool you hand over is a decision about what it may cause.</div>
+  </div>
+</section>
+
+<footer>
+  <span>Further reading: OpenRouter docs, <a href="https://openrouter.ai/docs/features/tool-calling" target="_blank" rel="noopener">Tool calling</a> and <a href="https://openrouter.ai/docs/features/structured-outputs" target="_blank" rel="noopener">Structured outputs</a> and <a href="https://openrouter.ai/docs/guides/features/server-tools" target="_blank" rel="noopener">Server tools</a> · <a href="https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest" target="_blank" rel="noopener">PubChem PUG REST</a> · Anthropic 2024, <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> · Lilian Weng 2023, <a href="https://lilianweng.github.io/posts/2023-06-23-agent/" target="_blank" rel="noopener">LLM Powered Autonomous Agents</a> (section on tool use) · Schick et al. 2023, <a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Toolformer</a> · Willard &amp; Louf 2023, <a href="https://arxiv.org/abs/2307.09702" target="_blank" rel="noopener">Efficient Guided Generation for Large Language Models</a> · Yao et al. 2022, <a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct</a> · OpenAI 2023, <a href="https://openai.com/index/function-calling-and-other-api-updates/" target="_blank" rel="noopener">Function calling and other API updates</a> · OpenAI 2024, <a href="https://openai.com/index/introducing-structured-outputs-in-the-api/" target="_blank" rel="noopener">Introducing Structured Outputs in the API</a> · Anthropic 2024, <a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Model Context Protocol</a> · Bran et al. 2024, <a href="https://www.nature.com/articles/s42256-024-00832-8" target="_blank" rel="noopener">ChemCrow</a> (Nature Machine Intelligence) · Boiko et al. 2023, <a href="https://www.nature.com/articles/s41586-023-06792-0" target="_blank" rel="noopener">Autonomous chemical research with large language models (Coscientist)</a> (Nature) · Qwen2.5, <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank" rel="noopener">Function calling</a> (the chat template of sketch 5) · Lamalab, <a href="https://github.com/lamalab-org/llm-tutorial" target="_blank" rel="noopener">LLM tutorial</a> (an agent with chemistry tools, from scratch) · Yu et al. 2024, <a href="https://arxiv.org/abs/2411.07228" target="_blank" rel="noopener">ChemToolAgent</a> · Qin et al. 2023, <a href="https://arxiv.org/abs/2307.16789" target="_blank" rel="noopener">ToolLLM</a> · Liu et al. 2024, <a href="https://arxiv.org/abs/2406.18518" target="_blank" rel="noopener">APIGen</a></span>
+  <span>LLMs for Physical Systems · Exercise 7 · Universität des Saarlandes · WiSe 2026/27</span>
+</footer>
+</div>
+
+<script>
+
+const C = { chalk: "#ecebe2", dim: "#a7b4ad", line: "#3b4f48", yellow: "#f1d47a", blue: "#93c6e6", pink: "#f0a7a2", green: "#a9d8a1", board: "#1f2c28", panel: "#263631" };
+const MONO = "IBM Plex Mono, monospace", HAND = "Kalam, cursive";
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function arrowDefs(svg, id, color) {
+  const defs = el("defs", {}, svg);
+  const m = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+}
+function softmax(scores) { const m = Math.max(...scores); const e = scores.map(s => Math.exp(s - m)); const sum = e.reduce((a, b) => a + b, 0); return e.map(v => v / sum); }
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const press = (pairs, on) => pairs.forEach(([b, v]) => b.setAttribute("aria-pressed", String(v === on)));
+
+/* 1 · zoom out */
+(() => {
+  const svg = document.getElementById("zoomSvg"), say = document.getElementById("zoomText");
+  const parts = {
+    model: { x: 380, y: 140, w: 240, h: 160, lit: true, color: C.chalk, title: "the model",
+      text: "The 30 blocks of Exercise 6 in one box. It reads tokens and writes tokens, nothing else. Everything below is built around it, not inside it." },
+    schema: { x: 40, y: 60, w: 230, h: 90, lit: true, color: C.yellow, title: "structured output", sub: "today · sketch 3",
+      text: "We tell the model the form of its answer, a JSON schema, and the provider only lets it write tokens that fit that form." },
+    tools: { x: 730, y: 60, w: 230, h: 90, lit: true, color: C.green, title: "tools", sub: "today · sketches 2, 4, 5, 6",
+      text: "We describe functions to the model. It may ask for one, by name and with arguments; our code runs it and sends the result back." },
+    retrieval: { x: 40, y: 290, w: 230, h: 90, lit: false, title: "retrieval",
+      text: "Finding the right documents and putting them into the prompt. Not today." },
+    loop: { x: 730, y: 290, w: 230, h: 90, lit: false, title: "a loop",
+      text: "Letting the model call tools again and again until a bigger job is done. Today only a short loop of a few steps." },
+    team: { x: 385, y: 345, w: 230, h: 80, lit: false, title: "several models together",
+      text: "Several model calls with different jobs that pass work to each other. Not today." },
+    memory: { x: 385, y: 15, w: 230, h: 80, lit: false, title: "memory",
+      text: "Keeping what was learned from one conversation for the next. Not today." },
+  };
+  let active = "model";
+  function draw() {
+    svg.innerHTML = ""; arrowDefs(svg, "arZ", C.dim);
+    const m = parts.model, cx = m.x + m.w / 2, cy = m.y + m.h / 2;
+    for (const [key, p] of Object.entries(parts)) {
+      if (key === "model") continue;
+      const px = p.x + p.w / 2, py = p.y + p.h / 2;
+      el("line", { x1: px, y1: py, x2: cx, y2: cy, stroke: p.lit ? p.color : C.line, "stroke-width": p.lit ? 2 : 1.2, "stroke-dasharray": p.lit ? "" : "5 5" }, svg);
+    }
+    for (const [key, p] of Object.entries(parts)) {
+      const on = key === active, color = p.lit ? p.color : C.dim;
+      const g = el("g", { tabindex: 0, role: "button", "aria-label": p.title, style: "cursor:pointer" }, svg);
+      el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 12, fill: C.panel }, g);  // hides the lines behind the box
+      el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 12, fill: on ? rgba(color, 0.22) : "none", stroke: color, "stroke-width": on ? 2.8 : 1.6, "stroke-dasharray": p.lit ? "" : "6 5", opacity: p.lit ? 1 : 0.75 }, g);
+      if (key === "model") {
+        for (let i = 0; i < 30; i++) el("rect", { x: p.x + 24 + i * 6.4, y: p.y + 70, width: 4.4, height: 46, rx: 1, fill: rgba(C.yellow, 0.25 + 0.5 * (i % 3) / 2) }, g);
+        txt(g, p.x + p.w / 2, p.y + 36, "the model", { "text-anchor": "middle", "font-size": 22, "font-weight": 600, "font-family": HAND });
+        txt(g, p.x + p.w / 2, p.y + 58, "tokens in, tokens out", { "text-anchor": "middle", "font-size": 13, fill: C.dim });
+        txt(g, p.x + p.w / 2, p.y + 140, "30 blocks (Exercise 6)", { "text-anchor": "middle", "font-size": 12, fill: C.dim, "font-family": MONO });
+      } else {
+        txt(g, p.x + p.w / 2, p.y + p.h / 2 - 2, p.title, { "text-anchor": "middle", "font-size": 18, "font-weight": 600, fill: p.lit ? color : C.dim });
+        txt(g, p.x + p.w / 2, p.y + p.h / 2 + 20, p.lit ? p.sub : "not today", { "text-anchor": "middle", "font-size": 13, fill: C.dim, "font-style": "italic" });
+      }
+      const pick = () => { active = key; draw(); };
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    }
+    say.textContent = parts[active].title + ": " + parts[active].text;
+  }
+  draw();
+})();
+
+/* 2 · what a model alone cannot do: four limits with their tools, and a timeline */
+(() => {
+  const LIMITS = [
+    ["stops at its training date", "web search",
+      "ChatGPT, Claude and Gemini search the web: the model writes a query, the search runs, and the results come back as text. In Task 3(a) OpenRouter runs the search for us."],
+    ["has never seen our data", "a database or file lookup",
+      "Our get_compound, and PubChem: a public database behind a web API. At companies: the customer database, the ticket system, a lab's LIMS."],
+    ["computes in its head, token by token", "a function that computes",
+      "Our measure computes stress and stretch from the raw curves. ChatGPT's data analysis runs Python the model writes. Task 4 measures what computing in the head costs."],
+    ["can only write text", "actions",
+      "Send an email, book a meeting. A coding agent like Claude Code or Cursor reads files, edits them and runs the tests."],
+  ];
+  const TIMELINE = [
+    ["2022", "ReAct", "Yao et al.: the prompt asks for lines like \"Action: search[...]\", and our code parses them with regex."],
+    ["Feb 2023", "Toolformer", "Schick et al.: a model taught itself when to call an API and with what input."],
+    ["Jun 2023", "function calling", "OpenAI adds function calling to its API: tool calls come back as JSON, not free text."],
+    ["Nov 2023", "parallel calls", "Several tool calls in one answer, for example two compounds at once."],
+    ["Aug 2024", "strict schemas", "OpenAI structured outputs: arguments and answers follow a JSON schema exactly (sketch 3)."],
+    ["Nov 2024", "MCP", "Anthropic's Model Context Protocol: one standard way to plug tools into any model app."],
+  ];
+  const say = document.getElementById("whySay"), tlSay = document.getElementById("whyTlSay");
+  const cards = LIMITS.map(([limit, tool, example], i) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = `<b>${limit}</b><span>→ ${tool}</span>`;
+    b.addEventListener("click", () => { press(cards, i); say.textContent = `A model ${limit}; ${tool} removes the limit. ${example}`; });
+    document.getElementById("whyCards").appendChild(b); return [b, i];
+  });
+  const dots = TIMELINE.map(([when, what, text], i) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = `<i></i><em>${when}</em>${what}`;
+    b.addEventListener("click", () => { press(dots, i); tlSay.textContent = `${when}, ${what}. ${text}`; });
+    document.getElementById("whyTl").appendChild(b); return [b, i];
+  });
+  cards[0][0].click();
+  tlSay.textContent = "First we parsed text with regex, as in Task 1(a); now the model is trained to write calls in a fixed format. Click a date.";
+})();
+
+/* 3 · JSON is tokens too. Each step: the token written on the schema path, and five candidates [piece, toy probability, fits the schema?] */
+(() => {
+  const STEPS = [
+    { cands: [["Sure", .40, false], ["```json", .30, false], ['{"', .22, true], ["Here", .05, false], ["{", .03, true]],
+      why: "Without the schema the most probable starts are <b>Sure</b> and a code fence <b>```json</b>: the two failures of Task 1(a). With the schema only <b>{</b> pieces may start." },
+    { cands: [["compound", .55, true], ["id", .15, false], ["sample", .12, false], ["Compound", .10, false], ["quantity", .08, true]],
+      why: "A key must be one of the three in the schema. <b>compound</b> may still become <b>compound_id</b>; <b>id</b> and <b>sample</b> are not keys, and <b>Compound</b> with a capital C is another key." },
+    { cands: [["_id", .80, true], ['":', .12, false], ["_ID", .04, false], ["_name", .03, false], ["Id", .01, false]],
+      why: "Keys are spelled exactly. <b>compound</b> alone is not a key, so closing it here is removed." },
+    { cands: [['": "', .88, true], ['": ', .06, false], ['": [', .03, false], ['"=', .02, false], ['" :', .01, false]],
+      why: "compound_id is a string, so a quote must come: a bare number 88 is not allowed." },
+    { cands: [["C", .45, true], ["88", .30, true], ["compound", .12, true], ["c", .10, true], ["#", .03, true]],
+      why: "Every piece fits: any string is a string. The schema cannot know that 88 must become C088. <b>The value is still the model's choice.</b>" },
+    { cands: [["088", .70, true], ["88", .20, true], ["-88", .06, true], ["0088", .03, true], ["8", .01, true]],
+      why: "C088: right here, but nothing in the schema checked it." },
+    { cands: [['", "', .84, true], ['"}', .11, false], ['" ,', .03, true], ['",', .01, true], ['"\n', .01, false]],
+      why: "Ending now would leave out <b>specimen</b> and <b>quantity</b>, which are required, so <b>}</b> is removed." },
+    { cands: [["specimen", .60, true], ["sample", .20, false], ["quantity", .15, true], ["test", .04, false], ["spec", .01, true]],
+      why: "<b>sample</b> means specimen to us, but it is not a key." },
+    { cands: [['": ', .90, true], ['": "', .07, false], ['":"', .03, false]],
+      why: "specimen is an integer or null, so no quote may come: the string \"2\" is not allowed." },
+    { cands: [["2", .62, true], ["null", .20, true], ["second", .10, false], ["1", .05, true], ["two", .03, false]],
+      why: "2 or null are allowed; the word <b>second</b> is not a number." },
+    { cands: [[', "', .86, true], ["}", .10, false], [" ,", .02, true], [",", .01, true], ["\n}", .01, false]],
+      why: "<b>quantity</b> is still missing, so the JSON may not close." },
+    { cands: [["quantity", .90, true], ["unit", .05, false], ["value", .03, false], ["note", .02, false]],
+      why: "The last required key. No other keys allowed." },
+    { cands: [['": "', .92, true], ['": ', .05, false], ['": [', .03, false]],
+      why: "quantity is a string from the enum." },
+    { cands: [["stress", .50, true], ["breaking", .20, false], ["tensile", .12, false], ["P3", .10, true], ["Shore", .08, false]],
+      why: "Only the three enum words may follow. <b>breaking</b> and <b>tensile</b> are what the request said; they are not in the list. A Shore hardness request also ends here: it must pick one of the three." },
+    { cands: [["_at_break_MPa", .90, true], ["_at_break", .06, true], ["_MPa", .03, false], ["_max", .01, false]],
+      why: "The enum is spelled exactly; <b>_at_break</b> may still go on to <b>_MPa</b>." },
+    { cands: [['"}', .90, true], ['",', .06, false], ['" }', .03, true], ['"\n', .01, false]],
+      why: "All three keys are there and no other may follow: the JSON closes. Done." },
+  ];
+  const path = STEPS.map(s => s.cands.filter(c => c[2]).reduce((a, b) => b[1] > a[1] ? b : a)[0]);  // the most probable valid piece
+  const gen = document.getElementById("jsGen"), table = document.getElementById("jsTable"), say = document.getElementById("jsSay");
+  const on = document.getElementById("jsOn"), off = document.getElementById("jsOff");
+  let step = 0, schema = true;
+  function draw() {
+    press([[on, true], [off, false]], schema);
+    const done = step >= STEPS.length;
+    gen.innerHTML = path.slice(0, step).map(t => `<span>${esc(t.replace(/\n/g, "↵"))}</span>`).join("") + (done ? "" : `<span class="next">?</span>`);
+    if (done) { table.innerHTML = ""; say.innerHTML = 'Finished: <span class="num">{"compound_id": "C088", "specimen": 2, "quantity": "stress_at_break_MPa"}</span>. <span class="num">json.loads</span> reads it, and <span class="num">measure(**form)</span> runs.'; return; }
+    const s = STEPS[step];
+    const scores = s.cands.map(c => schema && !c[2] ? -Infinity : Math.log(c[1]));
+    const p = softmax(scores), best = p.indexOf(Math.max(...p));
+    table.innerHTML = `<tr><th>candidate</th><th>score</th><th>probability</th><th></th></tr>` + s.cands.map((c, i) => {
+      const bad = schema && !c[2];
+      return `<tr class="${bad ? "bad" : ""} ${i === best ? "pick" : ""}"><td class="tok">${esc(c[0].replace(/\n/g, "↵"))}</td><td class="num">${bad ? "−∞" : scores[i].toFixed(2)}</td>` +
+        `<td class="barbox"><span class="bar" style="width:${(p[i] * 100).toFixed(1)}%"></span></td><td class="num">${(p[i] * 100).toFixed(0)} %</td></tr>`;
+    }).join("");
+    const pick = s.cands[best];
+    say.innerHTML = `Step ${step + 1} of ${STEPS.length}. ` + (schema ? "" : (pick[2] ? "With or without the schema, the same piece wins here. " : `Without the schema the model picks <b>${esc(pick[0])}</b> and the JSON is broken. `)) + s.why;
+  }
+  document.getElementById("jsNext").addEventListener("click", () => { step = Math.min(STEPS.length, step + 1); draw(); });
+  document.getElementById("jsBack").addEventListener("click", () => { step = 0; draw(); });
+  on.addEventListener("click", () => { schema = true; draw(); });
+  off.addEventListener("click", () => { schema = false; draw(); });
+  draw();
+})();
+
+/* 4 · one tool call */
+(() => {
+  const MSGS = [
+    { kind: "code", who: "user · written by our code", body: '{"role": "user",\n "content": "What is the stress at break of C017-2, in MPa?"}',
+      say: "Request 1 goes out: one message, plus the description of measure." },
+    { kind: "model", who: "assistant · written by the model", body: '{"role": "assistant",\n "content": null,\n "tool_calls": [{"id": "call_1",\n   "function": {"name": "measure",\n                "arguments": <s>"{\\"compound_id\\": \\"C017\\", \\"specimen\\": 2,\n                  \\"quantity\\": \\"stress_at_break_MPa\\"}"</s>}}]}',
+      hint: "arguments is a string: json.loads turns it into a dict", say: "The model does not answer. It writes a request: a tool name and its arguments. Nothing has run yet." },
+    { kind: "run", who: "our code runs the tool", body: 'measure(compound_id="C017", specimen=2,\n        quantity="stress_at_break_MPa")',
+      hint: "runs on your laptop, not in the model", say: "Our Python computes the stress at break from the 161 raw readings of C017-2. The model is not involved in this step at all." },
+    { kind: "code", who: "tool · written by our code", body: '{"role": "tool",\n "tool_call_id": "call_1",\n "content": "[{\\"test_id\\": \\"C017-2\\", \\"temperature_C\\": 23.0,\n              \\"stress_at_break_MPa\\": 7.16}]"}',
+      hint: "tool_call_id says which request this answers", say: "Request 2 goes out: all three messages again, plus the tool description again." },
+    { kind: "model", who: "assistant · written by the model", body: '{"role": "assistant",\n "content": "The stress at break of C017-2 (tested at 23 °C)\n             is 7.16 MPa."}',
+      say: "No tool call this time, so we stop. The answer is right because the number came from our raw data, through our function, not from the model's memory." },
+  ];
+  // [after message n, request number, messages sent, toy tokens]
+  const REQS = [[1, 1, 1, 120], [4, 2, 3, 190]];
+  const box = document.getElementById("tcMsgs"), say = document.getElementById("tcSay"), svg = document.getElementById("tcBars");
+  let shown = 1;
+  function draw() {
+    box.innerHTML = MSGS.slice(0, shown).map(m => `<div class="msg ${m.kind}"><span class="who">${m.who}</span><pre>${esc(m.body).replace(/&lt;s>/g, '<span class="str">').replace(/&lt;\/s>/g, "</span>")}</pre>${m.hint ? `<span class="hint">${m.hint}</span>` : ""}</div>`).join("");
+    say.textContent = MSGS[shown - 1].say;
+    svg.innerHTML = "";
+    txt(svg, 0, 16, "what each request sends (toy tokens)", { "font-size": 13, fill: C.dim });
+    REQS.forEach(([after, n, msgs, tokens], i) => {
+      const y = 40 + i * 62, sent = shown >= after, w = tokens;
+      txt(svg, 0, y + 14, `request ${n}`, { "font-size": 14, "font-weight": 600, fill: sent ? C.chalk : C.line });
+      el("rect", { x: 90, y, width: w, height: 20, rx: 3, fill: sent ? rgba(C.pink, 0.8) : "none", stroke: sent ? C.pink : C.line, "stroke-dasharray": sent ? "" : "4 4" }, svg);
+      txt(svg, 90 + w + 6, y + 15, `≈ ${tokens}`, { "font-size": 13, "font-family": MONO, fill: sent ? C.chalk : C.line });
+      txt(svg, 90, y + 38, `${msgs} message${msgs > 1 ? "s" : ""} + 1 tool description`, { "font-size": 12.5, fill: sent ? C.dim : C.line });
+    });
+  }
+  document.getElementById("tcNext").addEventListener("click", () => { shown = Math.min(MSGS.length, shown + 1); draw(); });
+  document.getElementById("tcBack").addEventListener("click", () => { shown = 1; draw(); });
+  draw();
+})();
+
+/* 5 · what the model really sees: highlight one region of the rendered chat template */
+(() => {
+  const REGIONS = [
+    ["whole text", "One long text, 410 tokens. Everything the API sent as JSON fields is in here, as plain text between special markers."],
+    ["1 the tools, as text", "Our tool description, with the form of Task 1 as its parameters, is pasted into the system prompt. The model reads it like any prompt: the name, the description and the schema are all it knows about the tool."],
+    ["2 the call the model writes", "The model writes <tool_call>, the JSON of the call, </tool_call>. Both markers are single special tokens, so starting a call is one next-token choice. The server stops here and hands us the JSON as tool_calls."],
+    ["3 the result we send back", "Our result goes back as a user turn, wrapped in <tool_response>. Then a new assistant turn starts: the model writes its answer."],
+  ];
+  const tpl = document.getElementById("inTpl"), say = document.getElementById("inSay");
+  const buttons = REGIONS.map(([name, text], i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+    b.addEventListener("click", () => {
+      press(buttons, i);
+      tpl.classList.toggle("focus", i > 0);
+      tpl.querySelectorAll(".r").forEach(r => r.classList.toggle("on", r.classList.contains("r" + i)));
+      say.textContent = text;
+    });
+    document.getElementById("inBtns").appendChild(b); return [b, i];
+  });
+  buttons[0][0].click();
+})();
+
+/* 6 · three ways to know our data */
+(() => {
+  const WAYS = {
+    guess: { label: "guess", tokens: 80, sent: "only the question", answer: "Natural rubber typically breaks at 20 to 30 MPa; about 25 MPa.", right: false,
+      why: "The model has never seen our lab. It gives a textbook value for rubber, not our specimen." },
+    data: { label: "raw data", tokens: 3000, sent: "the question, the recipe, the geometry and all raw readings of the three C017 tests", answer: "The largest force of C017-2 is 88.9 N; 88.9 / (6 × 2.1) ≈ 7.06 MPa.", right: false,
+      why: "The data is there, but the model divides in its head, token by token, and rounds the thickness. Close is not right. And the whole lab (720 tests) would not fit into a prompt." },
+    tool: { label: "tool", tokens: 700, sent: "the question and three tool descriptions; two requests", answer: "7.16 MPa", right: true,
+      call: "measure(compound_id=\"C017\", specimen=2, quantity=\"stress_at_break_MPa\")\n→ [{\"test_id\": \"C017-2\", \"stress_at_break_MPa\": 7.16, ...}]",
+      why: "Our function computes; the model only chooses the tool and the arguments, then reads the result." },
+  };
+  const btns = document.getElementById("twBtns"), panel = document.getElementById("twPanel"), svg = document.getElementById("twBars");
+  let active = "guess";
+  const buttons = Object.entries(WAYS).map(([key, w]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = w.label;
+    b.addEventListener("click", () => { active = key; draw(); }); btns.appendChild(b); return [b, key];
+  });
+  function draw() {
+    press(buttons, active);
+    const w = WAYS[active];
+    panel.innerHTML = `<div class="kpis"><span>sent: <b>${w.sent}</b></span><span>tokens sent: <b>≈ ${w.tokens.toLocaleString("en")}</b></span></div>` +
+      (w.call ? `<div class="msg run"><span class="who">our code runs</span><pre>${esc(w.call)}</pre></div>` : "") +
+      `<div class="msg model"><span class="who">the model answers</span><pre>${esc(w.answer)}</pre></div>` +
+      `<div class="verdict ${w.right ? "ok" : "no"}">${w.right ? "right: 7.16 MPa" : "wrong: the curve says 7.16 MPa"}</div><div class="say">${w.why}</div>`;
+    svg.innerHTML = "";
+    const x0 = 110, span = 240, lx = t => x0 + span * Math.log10(t) / Math.log10(30000);
+    [10, 100, 1000, 10000].forEach(t => {
+      el("line", { x1: lx(t), y1: 18, x2: lx(t), y2: 170, stroke: C.line, "stroke-dasharray": "3 4" }, svg);
+      txt(svg, lx(t), 190, t.toLocaleString("en"), { "text-anchor": "middle", "font-size": 12, "font-family": MONO, fill: C.dim });
+    });
+    Object.entries(WAYS).forEach(([key, v], i) => {
+      const y = 30 + i * 48, on = key === active;
+      txt(svg, 0, y + 17, v.label, { "font-size": 14, "font-weight": on ? 600 : 400, fill: on ? C.chalk : C.dim });
+      el("rect", { x: x0, y, width: lx(v.tokens) - x0, height: 24, rx: 3, fill: rgba(C.pink, on ? 0.85 : 0.3) }, svg);
+    });
+  }
+  draw();
+})();
+
+</script>
+<script>
+/* lecture navigation: ← / → or PageUp / PageDown jump between sketches (ignored while on a slider) */
+(() => {
+  const stops = [document.querySelector("header"), ...document.querySelectorAll("section")];
+  const current = () => { let best = 0; stops.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.35) best = i; }); return best; };
+  document.addEventListener("keydown", e => {
+    if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+    const next = ["ArrowRight", "PageDown"].includes(e.key), prev = ["ArrowLeft", "PageUp"].includes(e.key);
+    if (!next && !prev) return;
+    e.preventDefault();
+    stops[Math.max(0, Math.min(stops.length - 1, current() + (next ? 1 : -1)))].scrollIntoView({ block: "start" });
+  });
+})();
+</script>
+<div class="keyhint">← / → next sketch</div>
+</body>
+</html>

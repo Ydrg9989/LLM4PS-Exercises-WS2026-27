@@ -1,0 +1,11 @@
+request,compound_id,specimen,quantity
+"Hi, could you send me the stress at break of C017? All three specimens please.",C017,,stress_at_break_MPa
+"Bitte die Bruchdehnung von C112, Probe 2.",C112,2,stretch_at_break
+What was P3 for the first specimen of C045?,C045,1,P3_MPa
+How far did specimen 3 of C203 stretch before it tore?,C203,3,stretch_at_break
+C012-2: Spannung bei Streckung 3?,C012,2,P3_MPa
+"Need the breaking stress for compound 88, second sample.",C088,2,stress_at_break_MPa
+"Max stress of C150 (all specimens), thanks!",C150,,stress_at_break_MPa
+Wie weit lässt sich C031 dehnen? Nur die dritte Probe.,C031,3,stretch_at_break
+"P3 of C220 please, any specimen is fine.",C220,,P3_MPa
+What's the Shore A hardness of C017?,C017,,not measured

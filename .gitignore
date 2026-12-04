@@ -1,0 +1,19 @@
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# API keys and local settings: never commit
+.env
+*.key
+
+# Files the notebooks write while running
+out/
+*.zip
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

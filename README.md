@@ -1,0 +1,45 @@
+# LLMs for Physical Systems: programming exercises
+
+Exercise notebooks of the course **LLMs for Physical Systems (LLM4PS)**, Saarland University,
+winter semester 2026/27.
+
+All exercises work on one running example, a small rubber lab: compounds, tensile tests and
+stress–strain curves, plus Treloar's classic uniaxial data.
+
+| Folder | Topic |
+|---|---|
+| [`00_setup_check.ipynb`](00_setup_check.ipynb) | Set up and check the course environment (run once) |
+| [`E01`](E01) | The LLM reads the lab notebook |
+| [`E02`](E02) | The LLM as predictor |
+| [`E03`](E03) | The predictor at scale |
+| [`E04`](E04) | How the model sees our data |
+| [`E05`](E05) | How the model combines what it sees |
+| [`E06`](E06) | Inside a transformer block (laptop and Google Colab versions) |
+| [`E07`](E07) | Give the model hands: tool use |
+| [`HW01`](HW01) | Homework 1: the LLM as predictor, in and out of range |
+
+Each folder holds the student notebook and the data it reads. Keep the notebook next to its
+`data/` folder. Some folders also hold `*_board_visuals.html`, the sketches of the short
+mini-lecture; open them in a browser.
+
+## Setup
+
+Python 3.12 (3.13 and 3.14 also work). With pip:
+
+```bash
+python -m venv .venv
+# activate the environment, then:
+pip install -r requirements.txt
+```
+
+With conda:
+
+```bash
+conda env create -f environment.yml
+conda activate llm4ps
+```
+
+Then run [`00_setup_check.ipynb`](00_setup_check.ipynb).
+
+Exercises that call a hosted LLM use the [OpenRouter](https://openrouter.ai) API and need an API key.
+In the course every student received one; to run them on your own, use your own key.

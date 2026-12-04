@@ -1,0 +1,901 @@
+test_id,note
+C000-1,
+C000-2,"20 °C, nothing special."
+C000-3,Clean test.
+C001-1,Specimen looked fine.
+C001-2,Specimen looked fine.
+C001-3,Clean test.
+C002-1,Specimen looked fine.
+C002-2,Alles ok.
+C002-3,Alles ok.
+C003-1,
+C003-2,Specimen looked fine.
+C003-3,ok
+C004-1,"Thickness measured at three points, mean used."
+C004-2,Specimen looked fine.
+C004-3,"60 °C, nothing special."
+C005-1,ok
+C005-2,Specimen looked fine.
+C005-3,
+C006-1,"23 °C, nothing special."
+C006-2,"Thickness measured at three points, mean used."
+C006-3,"23 °C, nothing special."
+C007-1,Alles ok.
+C007-2,Smooth test.
+C007-3,"23 °C, nothing special."
+C008-1,Alles ok.
+C008-2,Alles ok.
+C008-3,
+C009-1,
+C009-2,"Thickness measured at three points, mean used."
+C009-3,Alles ok.
+C010-1,Clean test.
+C010-2,Smooth test.
+C010-3,Prüftemperatur 23 °C. Unauffällig.
+C011-1,Alles ok.
+C011-2,Prüftemperatur 40 °C. Unauffällig.
+C011-3,Smooth test.
+C012-1,Alles ok.
+C012-2,Prüftemperatur 80 °C. Unauffällig.
+C012-3,Prüftemperatur 23 °C. Unauffällig.
+C013-1,Prüftemperatur 60 °C. Unauffällig.
+C013-2,Specimen looked fine.
+C013-3,Clean test.
+C014-1,Prüftemperatur 23 °C. Unauffällig.
+C014-2,
+C014-3,Clean test.
+C015-1,
+C015-2,Smooth test.
+C015-3,ok
+C016-1,"Thickness measured at three points, mean used."
+C016-2,ok
+C016-3,
+C017-1,Clean test.
+C017-2,Prüftemperatur 23 °C. Unauffällig.
+C017-3,Alles ok.
+C018-1,
+C018-2,"23 °C, nothing special."
+C018-3,Clean test.
+C019-1,Clean test.
+C019-2,Smooth test.
+C019-3,ok
+C020-1,Alles ok.
+C020-2,Specimen looked fine.
+C020-3,"0 °C, nothing special."
+C021-1,Specimen looked fine.
+C021-2,
+C021-3,Specimen looked fine.
+C022-1,Smooth test.
+C022-2,Alles ok.
+C022-3,Clean test.
+C023-1,Prüftemperatur 23 °C. Unauffällig.
+C023-2,
+C023-3,
+C024-1,
+C024-2,
+C024-3,"40 °C, nothing special."
+C025-1,ok
+C025-2,Specimen looked fine.
+C025-3,Smooth test.
+C026-1,Smooth test.
+C026-2,
+C026-3,
+C027-1,"Thickness measured at three points, mean used."
+C027-2,
+C027-3,ok
+C028-1,
+C028-2,Specimen looked fine.
+C028-3,Clean test.
+C029-1,"Thickness measured at three points, mean used."
+C029-2,Clean test.
+C029-3,Smooth test.
+C030-1,Specimen looked fine.
+C030-2,Clean test.
+C030-3,
+C031-1,Prüftemperatur 40 °C. Unauffällig.
+C031-2,Clean test.
+C031-3,ok
+C032-1,Alles ok.
+C032-2,
+C032-3,Smooth test.
+C033-1,"23 °C, nothing special."
+C033-2,
+C033-3,Prüftemperatur 80 °C. Unauffällig.
+C034-1,Smooth test.
+C034-2,"Thickness measured at three points, mean used."
+C034-3,Alles ok.
+C035-1,Smooth test.
+C035-2,
+C035-3,Alles ok.
+C036-1,ok
+C036-2,Clean test.
+C036-3,"23 °C, nothing special."
+C037-1,Prüftemperatur 40 °C. Unauffällig.
+C037-2,
+C037-3,Prüftemperatur 0 °C. Unauffällig.
+C038-1,Clean test.
+C038-2,
+C038-3,
+C039-1,"Thickness measured at three points, mean used."
+C039-2,"Thickness measured at three points, mean used."
+C039-3,Clean test.
+C040-1,ok
+C040-2,Specimen looked fine.
+C040-3,
+C041-1,ok
+C041-2,Smooth test.
+C041-3,"Thickness measured at three points, mean used."
+C042-1,Smooth test.
+C042-2,"23 °C, nothing special."
+C042-3,Prüftemperatur 23 °C. Unauffällig.
+C043-1,
+C043-2,
+C043-3,
+C044-1,Smooth test.
+C044-2,Specimen looked fine.
+C044-3,Alles ok.
+C045-1,
+C045-2,
+C045-3,Prüftemperatur 23 °C. Unauffällig.
+C046-1,ok
+C046-2,"Thickness measured at three points, mean used."
+C046-3,
+C047-1,"23 °C, nothing special."
+C047-2,Alles ok.
+C047-3,Smooth test.
+C048-1,
+C048-2,ok
+C048-3,
+C049-1,"23 °C, nothing special."
+C049-2,Smooth test.
+C049-3,
+C050-1,
+C050-2,
+C050-3,Smooth test.
+C051-1,
+C051-2,"Thickness measured at three points, mean used."
+C051-3,
+C052-1,Alles ok.
+C052-2,ok
+C052-3,
+C053-1,
+C053-2,ok
+C053-3,Smooth test.
+C054-1,"Thickness measured at three points, mean used."
+C054-2,
+C054-3,Smooth test.
+C055-1,"Thickness measured at three points, mean used."
+C055-2,"Thickness measured at three points, mean used."
+C055-3,Prüftemperatur 60 °C. Unauffällig.
+C056-1,
+C056-2,Smooth test.
+C056-3,
+C057-1,
+C057-2,Prüftemperatur 40 °C. Unauffällig.
+C057-3,
+C058-1,Smooth test.
+C058-2,"23 °C, nothing special."
+C058-3,Clean test.
+C059-1,
+C059-2,"23 °C, nothing special."
+C059-3,Smooth test.
+C060-1,Prüftemperatur 23 °C. Unauffällig.
+C060-2,Smooth test.
+C060-3,"23 °C, nothing special."
+C061-1,Clean test.
+C061-2,
+C061-3,"Thickness measured at three points, mean used."
+C062-1,"Thickness measured at three points, mean used."
+C062-2,
+C062-3,Prüftemperatur 23 °C. Unauffällig.
+C063-1,ok
+C063-2,
+C063-3,Clean test.
+C064-1,
+C064-2,"23 °C, nothing special."
+C064-3,
+C065-1,Clean test.
+C065-2,Smooth test.
+C065-3,ok
+C066-1,"0 °C, nothing special."
+C066-2,
+C066-3,ok
+C067-1,
+C067-2,Specimen looked fine.
+C067-3,ok
+C068-1,
+C068-2,"Thickness measured at three points, mean used."
+C068-3,Specimen looked fine.
+C069-1,Smooth test.
+C069-2,Alles ok.
+C069-3,
+C070-1,"40 °C, nothing special."
+C070-2,
+C070-3,Clean test.
+C071-1,Prüftemperatur 40 °C. Unauffällig.
+C071-2,"Thickness measured at three points, mean used."
+C071-3,ok
+C072-1,
+C072-2,ok
+C072-3,Prüftemperatur 23 °C. Unauffällig.
+C073-1,Smooth test.
+C073-2,Alles ok.
+C073-3,Clean test.
+C074-1,Prüftemperatur 23 °C. Unauffällig.
+C074-2,ok
+C074-3,"23 °C, nothing special."
+C075-1,Specimen looked fine.
+C075-2,Alles ok.
+C075-3,ok
+C076-1,Clean test.
+C076-2,"80 °C, nothing special."
+C076-3,"60 °C, nothing special."
+C077-1,ok
+C077-2,Smooth test.
+C077-3,
+C078-1,Clean test.
+C078-2,Prüftemperatur 23 °C. Unauffällig.
+C078-3,"Thickness measured at three points, mean used."
+C079-1,"23 °C, nothing special."
+C079-2,Specimen looked fine.
+C079-3,ok
+C080-1,
+C080-2,
+C080-3,
+C081-1,Alles ok.
+C081-2,Clean test.
+C081-3,
+C082-1,
+C082-2,
+C082-3,
+C083-1,Clean test.
+C083-2,Clean test.
+C083-3,ok
+C084-1,
+C084-2,Specimen looked fine.
+C084-3,
+C085-1,Prüftemperatur 40 °C. Unauffällig.
+C085-2,
+C085-3,
+C086-1,ok
+C086-2,
+C086-3,
+C087-1,
+C087-2,"60 °C, nothing special."
+C087-3,"Thickness measured at three points, mean used."
+C088-1,Prüftemperatur 23 °C. Unauffällig.
+C088-2,ok
+C088-3,"23 °C, nothing special."
+C089-1,
+C089-2,Prüftemperatur 23 °C. Unauffällig.
+C089-3,Smooth test.
+C090-1,Specimen looked fine.
+C090-2,Smooth test.
+C090-3,Specimen looked fine.
+C091-1,ok
+C091-2,
+C091-3,"Thickness measured at three points, mean used."
+C092-1,
+C092-2,"Thickness measured at three points, mean used."
+C092-3,Smooth test.
+C093-1,Prüftemperatur 40 °C. Unauffällig.
+C093-2,"60 °C, nothing special."
+C093-3,"Thickness measured at three points, mean used."
+C094-1,ok
+C094-2,Alles ok.
+C094-3,Specimen looked fine.
+C095-1,Specimen looked fine.
+C095-2,Smooth test.
+C095-3,
+C096-1,
+C096-2,Prüftemperatur 23 °C. Unauffällig.
+C096-3,
+C097-1,
+C097-2,
+C097-3,"23 °C, nothing special."
+C098-1,Clean test.
+C098-2,"Thickness measured at three points, mean used."
+C098-3,ok
+C099-1,Alles ok.
+C099-2,Smooth test.
+C099-3,
+C100-1,Specimen looked fine.
+C100-2,Clean test.
+C100-3,"Thickness measured at three points, mean used."
+C101-1,ok
+C101-2,Specimen looked fine.
+C101-3,"Thickness measured at three points, mean used."
+C102-1,
+C102-2,Prüftemperatur 23 °C. Unauffällig.
+C102-3,
+C103-1,ok
+C103-2,Alles ok.
+C103-3,Alles ok.
+C104-1,Clean test.
+C104-2,Prüftemperatur 23 °C. Unauffällig.
+C104-3,
+C105-1,ok
+C105-2,Specimen looked fine.
+C105-3,
+C106-1,
+C106-2,
+C106-3,
+C107-1,
+C107-2,
+C107-3,
+C108-1,
+C108-2,"23 °C, nothing special."
+C108-3,"Thickness measured at three points, mean used."
+C109-1,Specimen looked fine.
+C109-2,Clean test.
+C109-3,
+C110-1,Specimen looked fine.
+C110-2,Prüftemperatur 23 °C. Unauffällig.
+C110-3,Smooth test.
+C111-1,Specimen looked fine.
+C111-2,Specimen looked fine.
+C111-3,Clean test.
+C112-1,Clean test.
+C112-2,
+C112-3,Specimen looked fine.
+C113-1,Alles ok.
+C113-2,
+C113-3,Smooth test.
+C114-1,Clean test.
+C114-2,
+C114-3,ok
+C115-1,Alles ok.
+C115-2,Clean test.
+C115-3,
+C116-1,"Thickness measured at three points, mean used."
+C116-2,Alles ok.
+C116-3,Clean test.
+C117-1,Smooth test.
+C117-2,Prüftemperatur 23 °C. Unauffällig.
+C117-3,
+C118-1,Alles ok.
+C118-2,"23 °C, nothing special."
+C118-3,
+C119-1,ok
+C119-2,Smooth test.
+C119-3,"Thickness measured at three points, mean used."
+C120-1,Prüftemperatur 23 °C. Unauffällig.
+C120-2,Alles ok.
+C120-3,ok
+C121-1,Prüftemperatur 80 °C. Unauffällig.
+C121-2,"Thickness measured at three points, mean used."
+C121-3,Alles ok.
+C122-1,
+C122-2,Clean test.
+C122-3,Prüftemperatur 23 °C. Unauffällig.
+C123-1,"40 °C, nothing special."
+C123-2,Clean test.
+C123-3,ok
+C124-1,ok
+C124-2,
+C124-3,"40 °C, nothing special."
+C125-1,"Thickness measured at three points, mean used."
+C125-2,Clean test.
+C125-3,Specimen looked fine.
+C126-1,Clean test.
+C126-2,Smooth test.
+C126-3,Alles ok.
+C127-1,"40 °C, nothing special."
+C127-2,
+C127-3,Prüftemperatur 23 °C. Unauffällig.
+C128-1,Prüftemperatur 23 °C. Unauffällig.
+C128-2,Specimen looked fine.
+C128-3,"Thickness measured at three points, mean used."
+C129-1,Smooth test.
+C129-2,
+C129-3,Clean test.
+C130-1,Prüftemperatur 60 °C. Unauffällig.
+C130-2,
+C130-3,
+C131-1,
+C131-2,ok
+C131-3,
+C132-1,
+C132-2,Clean test.
+C132-3,"80 °C, nothing special."
+C133-1,Clean test.
+C133-2,"60 °C, nothing special."
+C133-3,Clean test.
+C134-1,
+C134-2,
+C134-3,Smooth test.
+C135-1,Clean test.
+C135-2,
+C135-3,"80 °C, nothing special."
+C136-1,Prüftemperatur 23 °C. Unauffällig.
+C136-2,ok
+C136-3,
+C137-1,"23 °C, nothing special."
+C137-2,
+C137-3,"Thickness measured at three points, mean used."
+C138-1,"Thickness measured at three points, mean used."
+C138-2,
+C138-3,"Thickness measured at three points, mean used."
+C139-1,Smooth test.
+C139-2,Specimen looked fine.
+C139-3,Specimen looked fine.
+C140-1,Clean test.
+C140-2,
+C140-3,
+C141-1,"23 °C, nothing special."
+C141-2,Alles ok.
+C141-3,Alles ok.
+C142-1,"23 °C, nothing special."
+C142-2,Specimen looked fine.
+C142-3,"Thickness measured at three points, mean used."
+C143-1,Smooth test.
+C143-2,Specimen looked fine.
+C143-3,"Thickness measured at three points, mean used."
+C144-1,Alles ok.
+C144-2,ok
+C144-3,ok
+C145-1,Specimen looked fine.
+C145-2,"80 °C, nothing special."
+C145-3,"Thickness measured at three points, mean used."
+C146-1,
+C146-2,ok
+C146-3,"Thickness measured at three points, mean used."
+C147-1,"60 °C, nothing special."
+C147-2,Alles ok.
+C147-3,
+C148-1,
+C148-2,
+C148-3,ok
+C149-1,Alles ok.
+C149-2,
+C149-3,
+C150-1,"23 °C, nothing special."
+C150-2,Prüftemperatur 23 °C. Unauffällig.
+C150-3,ok
+C151-1,"Thickness measured at three points, mean used."
+C151-2,Prüftemperatur 0 °C. Unauffällig.
+C151-3,Specimen looked fine.
+C152-1,Smooth test.
+C152-2,"23 °C, nothing special."
+C152-3,Prüftemperatur 23 °C. Unauffällig.
+C153-1,"Thickness measured at three points, mean used."
+C153-2,"0 °C, nothing special."
+C153-3,Smooth test.
+C154-1,Specimen looked fine.
+C154-2,Smooth test.
+C154-3,Clean test.
+C155-1,
+C155-2,"23 °C, nothing special."
+C155-3,
+C156-1,"Thickness measured at three points, mean used."
+C156-2,
+C156-3,Alles ok.
+C157-1,Clean test.
+C157-2,Specimen looked fine.
+C157-3,ok
+C158-1,Smooth test.
+C158-2,
+C158-3,Clean test.
+C159-1,Specimen looked fine.
+C159-2,
+C159-3,Prüftemperatur 23 °C. Unauffällig.
+C160-1,"Thickness measured at three points, mean used."
+C160-2,Clean test.
+C160-3,"0 °C, nothing special."
+C161-1,Smooth test.
+C161-2,Smooth test.
+C161-3,
+C162-1,Prüftemperatur 23 °C. Unauffällig.
+C162-2,
+C162-3,Alles ok.
+C163-1,Clean test.
+C163-2,Specimen looked fine.
+C163-3,Prüftemperatur 23 °C. Unauffällig.
+C164-1,Clean test.
+C164-2,Prüftemperatur 23 °C. Unauffällig.
+C164-3,Prüftemperatur 23 °C. Unauffällig.
+C165-1,"Thickness measured at three points, mean used."
+C165-2,"Thickness measured at three points, mean used."
+C165-3,Clean test.
+C166-1,
+C166-2,"Thickness measured at three points, mean used."
+C166-3,"Thickness measured at three points, mean used."
+C167-1,
+C167-2,ok
+C167-3,
+C168-1,Clean test.
+C168-2,
+C168-3,
+C169-1,Alles ok.
+C169-2,
+C169-3,Specimen looked fine.
+C170-1,
+C170-2,
+C170-3,ok
+C171-1,"23 °C, nothing special."
+C171-2,Clean test.
+C171-3,Alles ok.
+C172-1,Alles ok.
+C172-2,Prüftemperatur 60 °C. Unauffällig.
+C172-3,
+C173-1,
+C173-2,"80 °C, nothing special."
+C173-3,"Thickness measured at three points, mean used."
+C174-1,"Thickness measured at three points, mean used."
+C174-2,"Thickness measured at three points, mean used."
+C174-3,
+C175-1,Prüftemperatur 23 °C. Unauffällig.
+C175-2,ok
+C175-3,"Thickness measured at three points, mean used."
+C176-1,Clean test.
+C176-2,
+C176-3,"80 °C, nothing special."
+C177-1,"60 °C, nothing special."
+C177-2,"40 °C, nothing special."
+C177-3,Prüftemperatur 23 °C. Unauffällig.
+C178-1,Smooth test.
+C178-2,Alles ok.
+C178-3,Prüftemperatur 23 °C. Unauffällig.
+C179-1,Specimen looked fine.
+C179-2,Specimen looked fine.
+C179-3,ok
+C180-1,"Thickness measured at three points, mean used."
+C180-2,"Thickness measured at three points, mean used."
+C180-3,"Thickness measured at three points, mean used."
+C181-1,
+C181-2,
+C181-3,Clean test.
+C182-1,"Thickness measured at three points, mean used."
+C182-2,"40 °C, nothing special."
+C182-3,ok
+C183-1,Alles ok.
+C183-2,
+C183-3,"23 °C, nothing special."
+C184-1,
+C184-2,"Thickness measured at three points, mean used."
+C184-3,Alles ok.
+C185-1,Specimen looked fine.
+C185-2,
+C185-3,
+C186-1,Alles ok.
+C186-2,Clean test.
+C186-3,
+C187-1,Smooth test.
+C187-2,"80 °C, nothing special."
+C187-3,ok
+C188-1,"60 °C, nothing special."
+C188-2,Specimen looked fine.
+C188-3,"Thickness measured at three points, mean used."
+C189-1,
+C189-2,
+C189-3,
+C190-1,Prüftemperatur 60 °C. Unauffällig.
+C190-2,Alles ok.
+C190-3,ok
+C191-1,Specimen looked fine.
+C191-2,Prüftemperatur 23 °C. Unauffällig.
+C191-3,Clean test.
+C192-1,
+C192-2,"23 °C, nothing special."
+C192-3,Smooth test.
+C193-1,Specimen looked fine.
+C193-2,
+C193-3,
+C194-1,
+C194-2,Specimen looked fine.
+C194-3,"Thickness measured at three points, mean used."
+C195-1,
+C195-2,Alles ok.
+C195-3,
+C196-1,ok
+C196-2,"23 °C, nothing special."
+C196-3,Prüftemperatur 40 °C. Unauffällig.
+C197-1,ok
+C197-2,Alles ok.
+C197-3,
+C198-1,ok
+C198-2,ok
+C198-3,
+C199-1,
+C199-2,ok
+C199-3,
+C200-1,Specimen looked fine.
+C200-2,Clean test.
+C200-3,Specimen looked fine.
+C201-1,Alles ok.
+C201-2,Smooth test.
+C201-3,ok
+C202-1,"Thickness measured at three points, mean used."
+C202-2,Specimen looked fine.
+C202-3,"Thickness measured at three points, mean used."
+C203-1,"23 °C, nothing special."
+C203-2,ok
+C203-3,Prüftemperatur 40 °C. Unauffällig.
+C204-1,Smooth test.
+C204-2,ok
+C204-3,
+C205-1,
+C205-2,ok
+C205-3,
+C206-1,Specimen looked fine.
+C206-2,Alles ok.
+C206-3,Clean test.
+C207-1,Clean test.
+C207-2,Alles ok.
+C207-3,Clean test.
+C208-1,ok
+C208-2,
+C208-3,
+C209-1,
+C209-2,
+C209-3,"Thickness measured at three points, mean used."
+C210-1,ok
+C210-2,
+C210-3,Alles ok.
+C211-1,
+C211-2,Alles ok.
+C211-3,"23 °C, nothing special."
+C212-1,"Thickness measured at three points, mean used."
+C212-2,"60 °C, nothing special."
+C212-3,
+C213-1,"Thickness measured at three points, mean used."
+C213-2,"Thickness measured at three points, mean used."
+C213-3,
+C214-1,Alles ok.
+C214-2,"60 °C, nothing special."
+C214-3,
+C215-1,
+C215-2,Prüftemperatur 0 °C. Unauffällig.
+C215-3,Prüftemperatur 23 °C. Unauffällig.
+C216-1,ok
+C216-2,
+C216-3,Prüftemperatur 23 °C. Unauffällig.
+C217-1,Specimen looked fine.
+C217-2,Clean test.
+C217-3,Clean test.
+C218-1,
+C218-2,Smooth test.
+C218-3,ok
+C219-1,Specimen looked fine.
+C219-2,
+C219-3,Clean test.
+C220-1,Alles ok.
+C220-2,Smooth test.
+C220-3,
+C221-1,Prüftemperatur 23 °C. Unauffällig.
+C221-2,Clean test.
+C221-3,Alles ok.
+C222-1,Specimen looked fine.
+C222-2,Alles ok.
+C222-3,Specimen looked fine.
+C223-1,"Thickness measured at three points, mean used."
+C223-2,Specimen looked fine.
+C223-3,Alles ok.
+C224-1,Prüftemperatur 40 °C. Unauffällig.
+C224-2,
+C224-3,
+C225-1,
+C225-2,Alles ok.
+C225-3,Prüftemperatur 60 °C. Unauffällig.
+C226-1,
+C226-2,
+C226-3,ok
+C227-1,
+C227-2,
+C227-3,Prüftemperatur 23 °C. Unauffällig.
+C228-1,ok
+C228-2,Smooth test.
+C228-3,Prüftemperatur 23 °C. Unauffällig.
+C229-1,Alles ok.
+C229-2,
+C229-3,Clean test.
+C230-1,Alles ok.
+C230-2,"23 °C, nothing special."
+C230-3,Alles ok.
+C231-1,
+C231-2,"40 °C, nothing special."
+C231-3,Prüftemperatur 23 °C. Unauffällig.
+C232-1,Clean test.
+C232-2,Alles ok.
+C232-3,
+C233-1,Clean test.
+C233-2,
+C233-3,Specimen looked fine.
+C234-1,Clean test.
+C234-2,Alles ok.
+C234-3,
+C235-1,Clean test.
+C235-2,Specimen looked fine.
+C235-3,Alles ok.
+C236-1,Clean test.
+C236-2,Alles ok.
+C236-3,Specimen looked fine.
+C237-1,Prüftemperatur 23 °C. Unauffällig.
+C237-2,ok
+C237-3,ok
+C238-1,Alles ok.
+C238-2,"Thickness measured at three points, mean used."
+C238-3,Specimen looked fine.
+C239-1,Clean test.
+C239-2,Specimen looked fine.
+C239-3,Clean test.
+C240-1,Clean test.
+C240-2,Specimen looked fine.
+C240-3,"23 °C, nothing special."
+C241-1,Specimen looked fine.
+C241-2,Smooth test.
+C241-3,"Thickness measured at three points, mean used."
+C242-1,Alles ok.
+C242-2,
+C242-3,
+C243-1,ok
+C243-2,"Thickness measured at three points, mean used."
+C243-3,
+C244-1,
+C244-2,
+C244-3,"40 °C, nothing special."
+C245-1,Alles ok.
+C245-2,Specimen looked fine.
+C245-3,ok
+C246-1,Smooth test.
+C246-2,
+C246-3,Prüftemperatur 23 °C. Unauffällig.
+C247-1,
+C247-2,"Thickness measured at three points, mean used."
+C247-3,"23 °C, nothing special."
+C248-1,
+C248-2,Alles ok.
+C248-3,Prüftemperatur 23 °C. Unauffällig.
+C249-1,Alles ok.
+C249-2,Specimen looked fine.
+C249-3,
+C250-1,"23 °C, nothing special."
+C250-2,ok
+C250-3,Clean test.
+C251-1,Clean test.
+C251-2,
+C251-3,"Thickness measured at three points, mean used."
+C252-1,Smooth test.
+C252-2,"80 °C, nothing special."
+C252-3,"23 °C, nothing special."
+C253-1,ok
+C253-2,Prüftemperatur 23 °C. Unauffällig.
+C253-3,
+C254-1,Specimen looked fine.
+C254-2,ok
+C254-3,Specimen looked fine.
+C255-1,
+C255-2,
+C255-3,ok
+C256-1,Alles ok.
+C256-2,Specimen looked fine.
+C256-3,"Thickness measured at three points, mean used."
+C257-1,Alles ok.
+C257-2,"23 °C, nothing special."
+C257-3,
+C258-1,Clean test.
+C258-2,ok
+C258-3,Alles ok.
+C259-1,
+C259-2,
+C259-3,
+C260-1,
+C260-2,Prüftemperatur 23 °C. Unauffällig.
+C260-3,"40 °C, nothing special."
+C261-1,Prüftemperatur 23 °C. Unauffällig.
+C261-2,Clean test.
+C261-3,ok
+C262-1,"80 °C, nothing special."
+C262-2,Prüftemperatur 23 °C. Unauffällig.
+C262-3,Clean test.
+C263-1,Clean test.
+C263-2,
+C263-3,Alles ok.
+C264-1,Smooth test.
+C264-2,ok
+C264-3,
+C265-1,"Thickness measured at three points, mean used."
+C265-2,
+C265-3,ok
+C266-1,"Thickness measured at three points, mean used."
+C266-2,Alles ok.
+C266-3,Alles ok.
+C267-1,Smooth test.
+C267-2,Clean test.
+C267-3,Clean test.
+C268-1,"0 °C, nothing special."
+C268-2,Smooth test.
+C268-3,Clean test.
+C269-1,"23 °C, nothing special."
+C269-2,"Thickness measured at three points, mean used."
+C269-3,Smooth test.
+C270-1,
+C270-2,Clean test.
+C270-3,Specimen looked fine.
+C271-1,
+C271-2,
+C271-3,Clean test.
+C272-1,Smooth test.
+C272-2,
+C272-3,
+C273-1,"Thickness measured at three points, mean used."
+C273-2,Prüftemperatur 23 °C. Unauffällig.
+C273-3,Alles ok.
+C274-1,
+C274-2,Clean test.
+C274-3,
+C275-1,Specimen looked fine.
+C275-2,
+C275-3,Specimen looked fine.
+C276-1,
+C276-2,Alles ok.
+C276-3,"Thickness measured at three points, mean used."
+C277-1,"60 °C, nothing special."
+C277-2,Clean test.
+C277-3,"0 °C, nothing special."
+C278-1,"23 °C, nothing special."
+C278-2,Specimen looked fine.
+C278-3,ok
+C279-1,
+C279-2,Smooth test.
+C279-3,"Thickness measured at three points, mean used."
+C280-1,Alles ok.
+C280-2,Alles ok.
+C280-3,Prüftemperatur 23 °C. Unauffällig.
+C281-1,Alles ok.
+C281-2,
+C281-3,Smooth test.
+C282-1,"23 °C, nothing special."
+C282-2,Clean test.
+C282-3,"Thickness measured at three points, mean used."
+C283-1,"23 °C, nothing special."
+C283-2,Alles ok.
+C283-3,ok
+C284-1,Clean test.
+C284-2,
+C284-3,
+C285-1,Specimen looked fine.
+C285-2,"23 °C, nothing special."
+C285-3,Prüftemperatur 0 °C. Unauffällig.
+C286-1,"23 °C, nothing special."
+C286-2,"23 °C, nothing special."
+C286-3,Clean test.
+C287-1,ok
+C287-2,
+C287-3,Alles ok.
+C288-1,ok
+C288-2,Clean test.
+C288-3,
+C289-1,
+C289-2,Alles ok.
+C289-3,
+C290-1,Prüftemperatur 80 °C. Unauffällig.
+C290-2,
+C290-3,Alles ok.
+C291-1,
+C291-2,"23 °C, nothing special."
+C291-3,Alles ok.
+C292-1,
+C292-2,
+C292-3,
+C293-1,
+C293-2,ok
+C293-3,ok
+C294-1,Clean test.
+C294-2,ok
+C294-3,Prüftemperatur 23 °C. Unauffällig.
+C295-1,Prüftemperatur 23 °C. Unauffällig.
+C295-2,"23 °C, nothing special."
+C295-3,"Thickness measured at three points, mean used."
+C296-1,Alles ok.
+C296-2,
+C296-3,Smooth test.
+C297-1,"Thickness measured at three points, mean used."
+C297-2,Specimen looked fine.
+C297-3,
+C298-1,Specimen looked fine.
+C298-2,
+C298-3,Prüftemperatur 0 °C. Unauffällig.
+C299-1,ok
+C299-2,Specimen looked fine.
+C299-3,Smooth test.
