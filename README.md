@@ -45,3 +45,10 @@ Then run [`00_setup_check.ipynb`](00_setup_check.ipynb).
 
 Exercises that call a hosted LLM use the [OpenRouter](https://openrouter.ai) API and need an API key.
 In the course every student received one; to run them on your own, use your own key.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). The text and figures of
+the notebooks and of the `*_board_visuals.html` pages are released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Treloar data are from
+L. R. G. Treloar, *Trans. Faraday Soc.* 40, 59 (1944).
