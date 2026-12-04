@@ -14,12 +14,14 @@ stress–strain curves, plus Treloar's classic uniaxial data.
 | [`E03`](E03) | The predictor at scale |
 | [`E04`](E04) | How the model sees our data |
 | [`E05`](E05) | How the model combines what it sees |
-| [`E06`](E06) | Inside a transformer block (laptop and Google Colab versions) |
+| [`E06`](E06) | Inside a transformer block (laptop and Google Colab versions of both notebooks) |
 | [`E07`](E07) | Give the model hands: tool use |
 | [`HW01`](HW01) | Homework 1: the LLM as predictor, in and out of range |
 
-Each folder holds the student notebook and the data it reads. Keep the notebook next to its
-`data/` folder. Some folders also hold `*_board_visuals.html`, the sketches of the short
+Each folder holds the student notebook (`*_student.ipynb`), its worked solution
+(`*_solution.ipynb`) and the data both read. Try the student notebook first; the solution shows
+one way to do each task, with the numbers of the tutor's run for comparison. Keep the notebooks
+next to their `data/` folder. Some folders also hold `*_board_visuals.html`, the sketches of the short
 mini-lecture; open them in a browser.
 
 ## Setup
