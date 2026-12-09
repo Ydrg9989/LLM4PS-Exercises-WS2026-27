@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E8 Board Visuals</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Same board as Exercises 4 to 7. Chalk colours for meaning in Exercise 8:
+   yellow = what the model writes, blue = what our code writes, green = data and tools, pink = probabilities and cost. */
+:root {
+  --board: #1f2c28;
+  --panel: #263631;
+  --line: #3b4f48;
+  --chalk: #ecebe2;
+  --dim: #a7b4ad;
+  --yellow: #f1d47a;
+  --blue: #93c6e6;
+  --pink: #f0a7a2;
+  --orange: #f2b47a;
+  --green: #a9d8a1;
+  --hand: "Kalam", "Comic Sans MS", cursive;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: dark;
+}
+body { background: var(--board); color: var(--chalk); font-family: var(--body); font-size: 17px; line-height: 1.55; margin: 0; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 28px 64px; }
+header { display: grid; gap: 6px; padding-bottom: 18px; border-bottom: 2px dashed var(--line); }
+h1 { font-family: var(--hand); font-weight: 700; font-size: clamp(30px, 5vw, 44px); line-height: 1.1; margin: 0; text-wrap: balance; }
+header p { margin: 0; color: var(--dim); max-width: 75ch; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 13px; }
+nav a { color: var(--blue); text-decoration: none; }
+nav a:hover, nav a:focus-visible { text-decoration: underline; }
+section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 30px; border-bottom: 2px dashed var(--line); min-height: 92vh; align-content: start; scroll-margin-top: 8px; }
+.sec-head { display: grid; gap: 4px; }
+.station { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+h2 { font-family: var(--hand); font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; margin: 0; line-height: 1.15; text-wrap: balance; }
+.lead { margin: 0; color: var(--dim); max-width: 80ch; }
+.stage { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 20px 24px; display: grid; gap: 12px; min-width: 0; }
+.say { border-left: 3px solid var(--pink); padding: 4px 0 4px 12px; color: var(--chalk); font-family: var(--hand); font-size: 19px; line-height: 1.35; }
+.note { font-size: 15px; color: var(--dim); margin: 0; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+button { font: 500 15px var(--body); color: var(--chalk); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
+button:hover { border-color: var(--dim); }
+button[aria-pressed="true"] { background: var(--chalk); color: var(--board); border-color: var(--chalk); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+label { font-size: 15px; color: var(--dim); }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+svg { width: 100%; height: auto; display: block; font-family: var(--body); fill: var(--chalk); }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+th, td { padding: 5px 8px; text-align: right; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--dim); font-weight: 500; }
+.kpis { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 15px; color: var(--dim); }
+.kpis b { color: var(--chalk); font-family: var(--mono); font-weight: 500; }
+.two { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.q { color: var(--yellow); } .k { color: var(--blue); } .v { color: var(--green); } .w { color: var(--pink); }
+.formula { font-family: var(--mono); font-size: 16px; background: var(--board); border-radius: 8px; padding: 8px 10px; overflow-x: auto; }
+footer { padding-top: 22px; color: var(--dim); font-size: 13px; display: grid; gap: 6px; }
+footer a, .lead a, .note a { color: var(--blue); }
+table.plain td, table.plain th { text-align: left; white-space: normal; }
+.real { border: 1.5px dashed var(--pink); border-radius: 8px; padding: 8px 14px; display: grid; gap: 6px; }
+.real b.tag { font-family: var(--hand); font-size: 18px; color: var(--pink); font-weight: 400; }
+.keyhint { position: fixed; right: 14px; bottom: 10px; font-size: 13px; color: var(--dim); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+<style>
+/* Additions of Exercise 7 (kept, so that the pages stay alike) */
+.board-h { font-family: var(--hand); font-size: 22px; color: var(--yellow); margin: 10px 0 0; font-weight: 700; }
+.gen { font-family: var(--mono); font-size: 20px; display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-height: 40px; }
+.gen span { padding: 2px 6px; border-radius: 4px; border: 1.5px solid var(--yellow); white-space: pre; }
+.gen span.next { border-style: dashed; color: var(--dim); border-color: var(--dim); }
+.cand td { padding: 4px 8px; }
+.cand td.tok { font-family: var(--mono); white-space: pre; }
+.cand tr.bad td { color: var(--dim); opacity: .55; }
+.cand tr.bad td.tok { text-decoration: line-through; }
+.cand tr.pick td.tok { color: var(--yellow); font-weight: 600; }
+.cand .barbox { width: 100%; min-width: 120px; text-align: left; }
+.cand .bar { display: inline-block; height: 14px; background: var(--pink); border-radius: 2px; vertical-align: middle; }
+.msgs { display: grid; gap: 10px; }
+.msg { border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 12px; background: var(--board); display: grid; gap: 4px; }
+.msg.model { border-color: var(--yellow); }
+.msg.code { border-color: var(--blue); }
+.msg.run { border-color: var(--green); border-style: dashed; background: none; }
+.msg .who { font-size: 12px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; }
+.msg.model .who { color: var(--yellow); } .msg.code .who { color: var(--blue); } .msg.run .who { color: var(--green); }
+.msg pre { margin: 0; font: 15px/1.45 var(--mono); white-space: pre-wrap; word-break: break-word; }
+.msg .str { background: rgba(240,167,162,.18); outline: 1.5px dashed var(--pink); border-radius: 3px; }
+.msg .hint { font-size: 13px; color: var(--pink); font-family: var(--hand); }
+.cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.col { border: 1.5px solid var(--line); border-radius: 10px; padding: 12px 16px; display: grid; gap: 6px; align-content: start; }
+.col h3 { font-family: var(--hand); font-size: 24px; margin: 0; }
+.col ul { margin: 0; padding-left: 20px; }
+.col.model { border-color: var(--yellow); } .col.model h3 { color: var(--yellow); }
+.col.code { border-color: var(--blue); } .col.code h3 { color: var(--blue); }
+.col.prov { border-color: var(--green); } .col.prov h3 { color: var(--green); }
+.flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 760px) { .flows { grid-template-columns: minmax(0, 1fr); } }
+.flows h3 { font-size: 20px; }
+.flows ol { margin: 0; padding-left: 22px; display: grid; gap: 4px; font-size: 15.5px; }
+.verdict { font-family: var(--hand); font-size: 22px; }
+.ok { color: var(--green); } .no { color: var(--pink); }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.cards button { text-align: left; border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; font-weight: 400; }
+.cards button b { font-family: var(--hand); font-size: 19px; color: var(--pink); font-weight: 400; }
+.cards button span { color: var(--green); font-size: 15px; }
+.cards button[aria-pressed="true"] { background: rgba(169,216,161,.12); color: var(--chalk); border-color: var(--green); }
+.card { border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; display: grid; gap: 4px; align-content: start; font-size: 15px; }
+.card b { font-family: var(--hand); font-size: 19px; color: var(--green); font-weight: 400; }
+.card small { color: var(--dim); }
+.tl { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); position: relative; }
+.tl::before { content: ""; position: absolute; left: 8%; right: 8%; top: 13px; border-top: 2px solid var(--line); }
+.tl button { border: 0; background: none; display: grid; justify-items: center; gap: 4px; padding: 0 4px; position: relative; color: var(--dim); font-size: 13px; line-height: 1.3; text-align: center; }
+.tl button i { width: 14px; height: 14px; border-radius: 50%; background: var(--board); border: 2px solid var(--yellow); margin-top: 6px; }
+.tl button[aria-pressed="true"] { background: none; color: var(--chalk); }
+.tl button[aria-pressed="true"] i { background: var(--yellow); }
+.tl button em { font-style: normal; font-family: var(--mono); color: var(--yellow); }
+@media (max-width: 700px) { .tl { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 12px; } .tl::before { display: none; } }
+pre.tpl { margin: 0; font: 14px/1.5 var(--mono); white-space: pre-wrap; word-break: break-word; background: var(--board); border-radius: 8px; padding: 12px 14px; }
+pre.tpl .r { border-radius: 3px; }
+pre.tpl.focus, pre.tpl.focus .sp { color: rgba(236,235,226,.25); }
+pre.tpl.focus .tc { color: inherit; background: none; outline: 0; }
+pre.tpl.focus .r.on { color: var(--chalk); }
+pre.tpl.focus .r.on .tc { background: rgba(241,212,122,.45); outline: 1.5px solid var(--yellow); }
+pre.tpl .r1.on { background: rgba(169,216,161,.14); } pre.tpl .r2.on { background: rgba(241,212,122,.16); } pre.tpl .r3.on { background: rgba(147,198,230,.16); }
+pre.tpl .sp { color: var(--pink); }
+pre.tpl .tc { color: var(--chalk); background: rgba(241,212,122,.45); outline: 1.5px solid var(--yellow); border-radius: 3px; }
+.pipe { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.pipe div { flex: 1 1 170px; border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 14.5px; }
+.pipe div b { color: var(--yellow); font-family: var(--mono); }
+.pipe .arrow { flex: 0 0 auto; border: 0; padding: 0; align-self: center; color: var(--dim); font-size: 22px; }
+.facts { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15.5px; }
+</style>
+<style>
+/* Exercise 8 additions */
+.pipe div.on { border-color: var(--yellow); background: rgba(241,212,122,.14); }
+.pipe div.todo { opacity: .4; }
+.rowlab { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); margin: 4px 0 -6px; }
+.cand tr.right td.tok { color: var(--green); }
+.cand tr.none td { opacity: .4; }
+.cand td.pid { font-family: var(--mono); white-space: nowrap; text-align: left; }
+.cand td.ptext { white-space: normal; text-align: left; font-size: 14.5px; min-width: 420px; }
+#seTable th:nth-child(2), #seTable th:nth-child(3) { text-align: left; }
+#seTable .barbox { width: 22%; }
+.cards.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cards.three { grid-template-columns: minmax(0, 1fr); } }
+.cand td.mark { color: var(--green); font-family: var(--hand); font-size: 17px; }
+.grid2 { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 8px; align-items: stretch; }
+.grid2 .lab { font-family: var(--mono); font-size: 13px; color: var(--dim); align-self: center; padding: 0 6px; }
+.grid2 button { border-radius: 10px; padding: 14px 12px; font-family: var(--hand); font-size: 20px; }
+.grid2 button.good { color: var(--green); } .grid2 button.bad { color: var(--pink); }
+.grid2 button[aria-pressed="true"] { color: var(--board); }
+.cols.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 900px) { .cols.four { grid-template-columns: minmax(0, 1fr); } }
+.col.pink { border-color: var(--pink); } .col.pink h3 { color: var(--pink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Give the model a library, in chalk</h1>
+  <p>Interactive sketches for Exercise 8: retrieval-augmented generation (RAG). <span class="q">Yellow</span> is what the model writes, <span class="k">blue</span> what our code writes (the question, the prompt), <span class="v">green</span> our documents and the passages found in them, <span class="w">pink</span> scores and cost. Everything runs in the browser; no model is called. Numbers marked <span class="w">"toy"</span> or "made up" are invented to show the idea.</p>
+  <p class="say">Question of the day: can a model answer a question whose answer is written somewhere in our lab's documents, and show us where?</p>
+  <nav aria-label="Sections">
+    <a href="#zoom">1 · Zoom out</a><a href="#why">2 · Where knowledge can live</a><a href="#pipeline">3 · Search first, then answer</a><a href="#chunks">4 · How big is a passage?</a><a href="#search">5 · Two ways to search</a><a href="#prompt">6 · What the model really sees</a><a href="#fail">7 · Two places to fail</a>
+  </nav>
+</header>
+
+<!-- 1 -->
+<section id="zoom">
+  <div class="sec-head"><span class="station">Zoom out</span><h2>The model is one box</h2>
+  <p class="lead">The same picture as in Exercise 7. Then we connected a form and tools to the box. Today we connect a library: documents that the model has never read, and a search that picks what it gets to read. Click a part.</p></div>
+  <div class="stage">
+    <svg id="zoomSvg" viewBox="0 0 1000 440" role="img" aria-label="The model as one box, with parts around it"></svg>
+    <div id="zoomText" class="say" aria-live="polite"></div>
+    <p class="note">After the "augmented LLM" figure in Anthropic, <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a> (2024).</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="why">
+  <div class="sec-head"><span class="station">Why retrieval</span><h2>Where knowledge can live</h2>
+  <p class="lead">Our lab has a handbook and a journal. How does a model get to know what is written in them? There are three places where knowledge can live. Click each one.</p></div>
+  <div class="stage">
+    <div class="cards" id="whyCards"></div>
+    <div id="whySay" class="say" aria-live="polite"></div>
+    <div class="scroll"><table class="plain">
+      <thead><tr><th></th><th>in the weights</th><th>in the prompt</th><th>retrieved</th></tr></thead>
+      <tbody>
+        <tr><td class="v">a new document</td><td>train again</td><td>paste it too</td><td>add one row to the index</td></tr>
+        <tr><td class="v">how much fits</td><td>a lot, but not word for word</td><td>the context window</td><td>as much as we can search</td></tr>
+        <tr><td class="v">each question pays for</td><td>nothing extra</td><td>the whole library</td><td>a few passages</td></tr>
+        <tr><td class="v">shows its source</td><td>no</td><td>hard: somewhere in the pile</td><td>yes: the id of the passage</td></tr>
+        <tr><td class="v">goes wrong by</td><td>remembering wrongly</td><td>overlooking; cost</td><td>not finding the passage</td></tr>
+      </tbody></table></div>
+    <h3 class="board-h">Retrieval in the wild</h3>
+    <div class="cards three">
+      <div class="card"><b>Search assistants</b>ChatGPT, Gemini and Perplexity search the web first and answer with numbered sources. In Exercise 7, OpenRouter's web search did this for us.<small>retrieval over the web</small></div>
+      <div class="card"><b>Your own documents</b>NotebookLM, "chat with your PDF", a support bot that answers from the manuals of its company.<small>retrieval over a private library</small></div>
+      <div class="card"><b>Code</b>Coding assistants index a repository and fetch the files that fit the question before they write a line.<small>retrieval over source code</small></div>
+      <div class="card"><b>Science</b>PaperQA2 searches full-text papers and writes answers with citations; its authors report that it did better than PhD-level experts on literature questions. LLaMP retrieves material properties from the Materials Project.<small>Skarlinski et al. 2024 · Chiang et al. 2024</small></div>
+      <div class="card"><b>Our lab, today</b><span>The handbook (how we test) and the journal (what happened on each machine, each day).</span><small>Tasks 1 to 4</small></div>
+      <div class="card"><b>Not always</b>If everything fits into the prompt, paste it: nothing to build, nothing to miss. Numbers in a table are a job for a tool (Exercise 7). And what every textbook says, the model knows already.<small>Task 1 · Task 4: the phr question</small></div>
+    </div>
+    <h3 class="board-h">How it got here</h3>
+    <div class="tl" id="whyTl"></div>
+    <div id="whyTlSay" class="say" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="pipeline">
+  <div class="sec-head"><span class="station">The pipeline</span><h2>Search first, then answer</h2>
+  <p class="lead">Retrieval-augmented generation is two programs in a row: a search that our code runs, and one ordinary request to the model. The model is the same as before; only its prompt is different. Press "next step".</p></div>
+  <div class="stage">
+    <div class="controls"><button type="button" id="plNext">next step</button><button type="button" id="plBack">restart</button></div>
+    <p class="rowlab">once, and again when the library changes</p>
+    <div class="pipe" id="plOnce"></div>
+    <p class="rowlab">for every question</p>
+    <div class="pipe" id="plAsk"></div>
+    <div class="two">
+      <div class="msgs" id="plDetail" aria-live="polite"></div>
+      <div style="display:grid; gap:10px; align-content:start">
+        <div id="plSay" class="say" aria-live="polite"></div>
+        <p class="note">The chat model is called once, at step 8. Steps 1 to 7 are our code and two requests to the embedding model.</p>
+      </div>
+    </div>
+    <div class="real"><div><b class="tag">Our lab, a real run.</b> The passages are those of today's library. The scores at step 6 and the answer at step 8 are those of our run before the session (Gemini 3.5 Flash Lite); your own come in Task 2.</div></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section id="chunks">
+  <div class="sec-head"><span class="station">Chunks</span><h2>How big is a passage?</h2>
+  <p class="lead">Before we can search, we must decide what one search result is. The question: <b>"How long must a specimen sit in the chamber before a test at 80 °C?"</b> Three ways to cut the handbook.</p></div>
+  <div class="stage">
+    <div class="controls" id="chBtns"></div>
+    <div class="two">
+      <div id="chPanel" style="display:grid; gap:10px; min-width:0"></div>
+      <div style="display:grid; gap:6px; min-width:0">
+        <svg id="chBars" viewBox="0 0 380 200" role="img" aria-label="Tokens of one passage, on a log scale"></svg>
+        <p class="note">Tokens of one passage, log scale.</p>
+      </div>
+    </div>
+    <p class="note"><b>Rules of thumb.</b> Cut where the author cut: headings, entries, paragraphs. A few hundred tokens at most. If a passage does not say what it is about, add a line that does ("From the handbook, section Conditioning:"). Then measure: Task 3, and optional task O2.</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="search">
+  <div class="sec-head"><span class="station">Retrieval</span><h2>Two ways to search</h2>
+  <p class="lead">In Exercise 4 you searched 17 notes by keyword and by meaning. The same two searches, now as rankings of passages. <b>Keyword</b> (BM25): passages that share words with the question, rare words counting more. <b>Meaning</b>: the cosine between the embedding of the question and of each passage. <b>Both</b>: add up 1 / (60 + rank) over the two rankings. Pick a question, then a search.</p></div>
+  <div class="stage">
+    <div class="controls" id="seQ"></div>
+    <div class="controls" id="seM"></div>
+    <div class="scroll"><table class="cand" id="seTable"></table></div>
+    <div id="seSay" class="say" aria-live="polite"></div>
+    <div class="formula">both: score = 1 / (60 + rank by keyword) + 1 / (60 + rank by meaning) &nbsp;·&nbsp; a passage that keyword search did not find gets nothing from it</div>
+    <div class="real"><div><b class="tag">Six passages, real fusion.</b> Six of our 428 passages. For the first question, the keyword and cosine scores are the real ones of Task 3; for the other two questions they are made up. The "both" column is computed here from the two rankings of these six, with the formula above (reciprocal rank fusion, Cormack et al. 2009). Your own numbers, on all passages and 24 questions, come in Task 3.</div></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="prompt">
+  <div class="sec-head"><span class="station">Generation</span><h2>What the model really sees</h2>
+  <p class="lead">After the search, the rest is one ordinary request. Our code writes a prompt with three parts; the model has no other access to the library. Click a part.</p></div>
+  <div class="stage">
+    <div class="controls" id="prBtns"></div>
+    <div class="two">
+<pre class="tpl" id="prTpl"><span class="sp">system</span>
+You are the assistant of a small rubber lab. (and what the lab does)
+
+<span class="sp">user</span>
+<span class="r r1">Answer the question from the sources below, and only from them. After each statement, write the id of the source it comes from in square brackets, for example [H-12]. If the sources do not answer the question, reply exactly: Not in our documents.</span>
+
+<span class="r r2">Sources:
+[H-07] Conditioning. A specimen stays in the chamber at the test temperature for at least 10 minutes before the test starts. The time counts from the moment the chamber display has reached the test temperature. Tests at 23 °C need no conditioning.
+
+[J-2025-06-16] 2025-06-16: Group meeting. From today 15 minutes of conditioning at 60 and 80 °C: after 10 minutes the specimens were not yet warm through. The handbook will be updated.
+
+[J-2025-03-28-B] 2025-03-28: Maschine B. Tagesprüfung 10,01 N. C043-3 und C046-1 bei 23 °C, C045-1 bei 80 °C. Die Klimakammer brauchte 40 Minuten bis 80 °C, Türdichtung prüfen.
+
+(two more passages)</span>
+
+<span class="r r3">Question: How long must a specimen sit in the chamber before a test at 80 °C?</span>
+</pre>
+      <div style="display:grid; gap:10px; align-content:start; min-width:0">
+        <div id="prSay" class="say" aria-live="polite"></div>
+        <ul class="facts">
+          <li>The ids are plain text that <span class="k">our code</span> adds. The model copies them, and our code can check that a cited id was really among the sources.</li>
+          <li>A citation is not a proof: the model can cite <span class="v">[H-07]</span> for something H-07 does not say. It makes checking possible, not unnecessary.</li>
+          <li>More passages are not always better: each one costs tokens, and the wrong ones distract.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="board-h">The same question, three searches</h3>
+    <div class="controls" id="scBtns"></div>
+    <div id="scPanel" style="display:grid; gap:10px; min-width:0"></div>
+    <div class="real"><div><b class="tag">Illustration.</b> The answers are made up to show what can happen. What your model does with the old and the new rule, you will see in Task 4.</div></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="fail">
+  <div class="sec-head"><span class="station">Evaluation</span><h2>Two places to fail</h2>
+  <p class="lead">An answer can be wrong because the search did not find the passage, or because the model did not use it well. The two are repaired in different places, so we count them apart. Click a cell.</p></div>
+  <div class="stage">
+    <div class="grid2" id="faGrid"></div>
+    <div id="faSay" class="say" aria-live="polite"></div>
+    <div class="formula">hit@k = the share of questions whose source passage is among the top k &nbsp;(Task 3)<br>accuracy = the share of right answers &nbsp;(Task 4)</div>
+    <h3 class="board-h">Which one, when?</h3>
+    <div class="cols four">
+      <div class="col code"><h3>paste everything</h3><ul>
+        <li>the library fits into the prompt</li>
+        <li>a few questions</li>
+        <li>nothing to build, nothing to miss</li>
+      </ul></div>
+      <div class="col prov"><h3>retrieve</h3><ul>
+        <li>a large or growing library</li>
+        <li>many questions</li>
+        <li>the source must be shown</li>
+      </ul></div>
+      <div class="col model"><h3>a tool</h3><ul>
+        <li>numbers that must be exact</li>
+        <li>anything that must be computed</li>
+        <li><span class="num">measure</span> of Exercise 7</li>
+      </ul></div>
+      <div class="col pink"><h3>train</h3><ul>
+        <li>a skill or a style</li>
+        <li>not facts that change next week</li>
+      </ul></div>
+    </div>
+    <div class="say">Retrieval does not make the model know more. It decides what the model reads.</div>
+  </div>
+</section>
+
+<footer>
+  <span>Further reading: Lewis et al. 2020, <a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a> · Karpukhin et al. 2020, <a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Dense Passage Retrieval</a> · Robertson &amp; Zaragoza 2009, The Probabilistic Relevance Framework: BM25 and Beyond · Cormack, Clarke &amp; Büttcher 2009, Reciprocal Rank Fusion (SIGIR) · Anthropic 2024, <a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Introducing Contextual Retrieval</a> · Liu et al. 2023, <a href="https://arxiv.org/abs/2307.03172" target="_blank" rel="noopener">Lost in the Middle</a> · Gao et al. 2022, <a href="https://arxiv.org/abs/2212.10496" target="_blank" rel="noopener">Precise Zero-Shot Dense Retrieval without Relevance Labels (HyDE)</a> · Es et al. 2023, <a href="https://arxiv.org/abs/2309.15217" target="_blank" rel="noopener">RAGAS: Automated Evaluation of Retrieval Augmented Generation</a> · Muennighoff et al. 2022, <a href="https://arxiv.org/abs/2210.07316" target="_blank" rel="noopener">MTEB: Massive Text Embedding Benchmark</a> · Skarlinski et al. 2024, <a href="https://arxiv.org/abs/2409.13740" target="_blank" rel="noopener">Language agents achieve superhuman synthesis of scientific knowledge (PaperQA2)</a> · Chiang et al. 2024, <a href="https://arxiv.org/abs/2401.17244" target="_blank" rel="noopener">LLaMP</a> · Anthropic 2024, <a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Building effective agents</a></span>
+  <span>LLMs for Physical Systems · Exercise 8 · Universität des Saarlandes · WiSe 2026/27</span>
+</footer>
+</div>
+
+<script>
+
+const C = { chalk: "#ecebe2", dim: "#a7b4ad", line: "#3b4f48", yellow: "#f1d47a", blue: "#93c6e6", pink: "#f0a7a2", green: "#a9d8a1", board: "#1f2c28", panel: "#263631" };
+const MONO = "IBM Plex Mono, monospace", HAND = "Kalam, cursive";
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}, parent) {
+  const node = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+  if (parent) parent.appendChild(node);
+  return node;
+}
+function txt(parent, x, y, s, attrs = {}) { const t = el("text", { x, y, ...attrs }, parent); t.textContent = s; return t; }
+function arrowDefs(svg, id, color) {
+  const defs = el("defs", {}, svg);
+  const m = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, m);
+}
+function softmax(scores) { const m = Math.max(...scores); const e = scores.map(s => Math.exp(s - m)); const sum = e.reduce((a, b) => a + b, 0); return e.map(v => v / sum); }
+function rgba(hex, a) { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; }
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const press = (pairs, on) => pairs.forEach(([b, v]) => b.setAttribute("aria-pressed", String(v === on)));
+
+
+/* 1 · zoom out */
+(() => {
+  const svg = document.getElementById("zoomSvg"), say = document.getElementById("zoomText");
+  const parts = {
+    model: { x: 380, y: 140, w: 240, h: 160, lit: true, color: C.chalk, title: "the model",
+      text: "The same box as in Exercise 7. Retrieval changes nothing inside it: only what we put into its prompt." },
+    schema: { x: 40, y: 60, w: 230, h: 90, lit: true, past: true, color: C.yellow, title: "structured output", sub: "Exercise 7",
+      text: "A JSON schema fixes the form of the answer. Exercise 7." },
+    tools: { x: 730, y: 60, w: 230, h: 90, lit: true, past: true, color: C.green, title: "tools", sub: "Exercise 7",
+      text: "The model asks for a function by name; our code runs it and sends the result back. Exercise 7: measure, PubChem, a web search." },
+    retrieval: { x: 40, y: 290, w: 230, h: 90, lit: true, color: C.green, title: "retrieval", sub: "today · sketches 2 to 7",
+      text: "Our code searches a library for the passages that fit the question and puts them into the prompt. The model answers from what it reads there." },
+    loop: { x: 730, y: 290, w: 230, h: 90, lit: false, title: "a loop",
+      text: "Letting the model call tools again and again until a bigger job is done. Not today." },
+    team: { x: 385, y: 345, w: 230, h: 80, lit: false, title: "several models together",
+      text: "Several model calls with different jobs that pass work to each other. Not today." },
+    memory: { x: 385, y: 15, w: 230, h: 80, lit: false, title: "memory",
+      text: "Keeping what was learned from one conversation for the next. Not today." },
+  };
+  let active = "retrieval";
+  function draw() {
+    svg.innerHTML = "";
+    const m = parts.model, cx = m.x + m.w / 2, cy = m.y + m.h / 2;
+    for (const [key, p] of Object.entries(parts)) {
+      if (key === "model") continue;
+      const px = p.x + p.w / 2, py = p.y + p.h / 2, today = p.lit && !p.past;
+      el("line", { x1: px, y1: py, x2: cx, y2: cy, stroke: p.lit ? p.color : C.line, "stroke-width": today ? 2.6 : 1.2, "stroke-dasharray": p.lit ? "" : "5 5", opacity: p.past ? 0.6 : 1 }, svg);
+    }
+    for (const [key, p] of Object.entries(parts)) {
+      const on = key === active, color = p.lit ? p.color : C.dim, today = p.lit && !p.past;
+      const g = el("g", { tabindex: 0, role: "button", "aria-label": p.title, style: "cursor:pointer" }, svg);
+      el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 12, fill: C.panel }, g);  // hides the lines behind the box
+      el("rect", { x: p.x, y: p.y, width: p.w, height: p.h, rx: 12, fill: on ? rgba(color, 0.22) : "none", stroke: color, "stroke-width": on ? 2.8 : today ? 2.2 : 1.4, "stroke-dasharray": p.lit ? "" : "6 5", opacity: p.lit && !p.past ? 1 : 0.75 }, g);
+      if (key === "model") {
+        for (let i = 0; i < 30; i++) el("rect", { x: p.x + 24 + i * 6.4, y: p.y + 70, width: 4.4, height: 46, rx: 1, fill: rgba(C.yellow, 0.25 + 0.5 * (i % 3) / 2) }, g);
+        txt(g, p.x + p.w / 2, p.y + 36, "the model", { "text-anchor": "middle", "font-size": 22, "font-weight": 600, "font-family": HAND });
+        txt(g, p.x + p.w / 2, p.y + 58, "tokens in, tokens out", { "text-anchor": "middle", "font-size": 13, fill: C.dim });
+        txt(g, p.x + p.w / 2, p.y + 140, "unchanged", { "text-anchor": "middle", "font-size": 12, fill: C.dim, "font-family": MONO });
+      } else {
+        txt(g, p.x + p.w / 2, p.y + p.h / 2 - 2, p.title, { "text-anchor": "middle", "font-size": 18, "font-weight": 600, fill: p.lit ? color : C.dim });
+        txt(g, p.x + p.w / 2, p.y + p.h / 2 + 20, p.lit ? p.sub : "not today", { "text-anchor": "middle", "font-size": 13, fill: C.dim, "font-style": "italic" });
+      }
+      const pick = () => { active = key; draw(); };
+      g.addEventListener("click", pick);
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+    }
+    say.textContent = parts[active].title + ": " + parts[active].text;
+  }
+  draw();
+})();
+
+/* 2 · where knowledge can live: three places, and a timeline */
+(() => {
+  const PLACES = [
+    ["in the weights", "training, fine-tuning",
+      "The model learned it from text, long before we asked. To add our handbook we would have to train again: slow, and the model still could not say where a sentence came from. Good for skills and style, bad for facts that change. A decision of last Monday is in no weights."],
+    ["in the prompt", "paste everything",
+      "We paste all our documents in front of every question. Nothing to build, and for a small library it is the right thing to do. But every question pays for the whole library, and a library that grows every day stops fitting. Task 1."],
+    ["retrieved", "search first, paste a little",
+      "Our code searches the library for the few passages that fit the question, and pastes only those. Cheap per question; the library can be large and change daily; every passage has an id we can show. But now the search can miss. Tasks 2 to 4."],
+  ];
+  const TIMELINE = [
+    ["1994", "BM25", "Robertson and colleagues: rank documents by the words they share with the query, rare words counting more. Thirty years later it is still the baseline (Task 3)."],
+    ["2020", "RAG", "Lewis et al. give the method its name: fetch passages with a trained retriever, then let a language model write the answer from them."],
+    ["2023", "search + chat", "Bing Chat, then Perplexity and ChatGPT with browsing: a web search in front of the model, and an answer with numbered sources."],
+    ["2024", "1M-token prompts", "Gemini 1.5 reads a million tokens in one prompt. \"Is retrieval dead?\" No: every question would pay for the million."],
+    ["2024", "contextual retrieval", "Anthropic: add a line of context to every chunk, and search by keyword and by meaning together. Fewer missed passages."],
+    ["2025", "agentic search", "Deep-research tools: the model writes the queries itself, reads, and searches again, for many rounds. Retrieval becomes a tool, like the tools of Exercise 7."],
+  ];
+  const say = document.getElementById("whySay"), tlSay = document.getElementById("whyTlSay");
+  const cards = PLACES.map(([place, how, text], i) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = `<b>${place}</b><span>${how}</span>`;
+    b.addEventListener("click", () => { press(cards, i); say.textContent = text; });
+    document.getElementById("whyCards").appendChild(b); return [b, i];
+  });
+  const dots = TIMELINE.map(([when, what, text], i) => {
+    const b = document.createElement("button"); b.type = "button";
+    b.innerHTML = `<i></i><em>${when}</em>${what}`;
+    b.addEventListener("click", () => { press(dots, i); tlSay.textContent = `${when}, ${what}. ${text}`; });
+    document.getElementById("whyTl").appendChild(b); return [b, i];
+  });
+  cards[0][0].click();
+  tlSay.textContent = "Search is older than language models; putting the two together is from 2020. Click a date.";
+})();
+
+/* 3 · the pipeline: eight steps, three done once and five for every question */
+(() => {
+  const STEPS = [
+    { box: "documents", kind: "run", who: "our documents",
+      body: "handbook.md    30 sections: how we prepare, test and report\njournal.csv    398 dated entries: what happened on each machine, each day",
+      say: "The library. It is private: no model has read it. And it grows: the journal gets new entries on every test day." },
+    { box: "chunks", kind: "code", who: "passages · cut by our code",
+      body: "[H-07] Conditioning. A specimen stays in the chamber at the test temperature for at least 10 minutes ...\n[J-2025-05-04-B] 2025-05-04: Machine B. Daily check 10.03 N. C078-3 and C082-2 at 23 °C. C082-2 tore ...\n...   428 passages, each with an id",
+      say: "Our code cuts the documents into passages and gives each one an id. The handbook by section; a journal entry is one passage already. How big a passage should be: sketch 4." },
+    { box: "vectors", kind: "code", who: "vectors · one request to the embedding model",
+      body: "vectors = embed(passages)        # shape (428, 1536), every row has length 1",
+      say: "Every passage becomes 1536 numbers: the embedding of Exercise 4. Done once, and again only for new passages. This matrix is our whole index." },
+    { box: "question", kind: "code", who: "the question · written by the user",
+      body: "\"How long must a specimen sit in the chamber before a test at 80 °C?\"",
+      say: "Now someone asks. Nothing in the question says where the answer is written." },
+    { box: "its vector", kind: "code", who: "its vector · one request to the embedding model",
+      body: "q = embed([question])[0]         # shape (1536,)",
+      say: "The same embedding model turns the question into a vector in the same space as the passages." },
+    { box: "top-k passages", kind: "run", who: "the search · run by our code",
+      body: "scores = vectors @ q             # 428 cosines, one matrix product\ntop = np.argsort(-scores)[:5]\n\n0.76  [H-22] Tests at 60 and 80 °C. Wear the heat gloves to change specimens ...\n0.75  [H-07] Conditioning. A specimen stays in the chamber ...\n0.64  [H-13] Test temperatures. We test at 0, 23, 40, 60 and 80 °C ...\n0.59  [J-2025-06-16] 2025-06-16: Group meeting. From today 15 minutes of conditioning at 60 and 80 °C ...\n0.55  [H-21] Tests at 0 °C. ... Conditioning as in H-07.",
+      say: "One matrix product gives the cosine of the question with all 428 passages; we keep the five largest. No model has been asked anything yet." },
+    { box: "prompt", kind: "code", who: "the prompt · written by our code",
+      body: "Answer the question from the sources below, and only from them. After each\nstatement, write the id of the source it comes from in square brackets. If the\nsources do not answer the question, reply exactly: Not in our documents.\n\nSources:\n[H-07] Conditioning. A specimen stays in the chamber ...\n\n[J-2025-06-16] 2025-06-16: Group meeting. From today 15 minutes ...\n\n(three more)\n\nQuestion: How long must a specimen sit in the chamber before a test at 80 °C?",
+      say: "Our code writes the prompt: an instruction, the five passages with their ids, the question. About 400 tokens, not the 18 500 of the whole library." },
+    { box: "answer", kind: "model", who: "the answer · written by the model",
+      body: "Based on the provided documents, a specimen must sit in the chamber for at least\n10 minutes [H-07], but from June 16, 2025, the conditioning time at 60 and 80 °C is\n15 minutes because previously the specimens were not yet warm through after\n10 minutes [J-2025-06-16].",
+      say: "The only request to the chat model. It answers from the passages and copies their ids, so we can open J-2025-06-16 and check." },
+  ];
+  const once = document.getElementById("plOnce"), ask = document.getElementById("plAsk");
+  const detail = document.getElementById("plDetail"), say = document.getElementById("plSay");
+  const boxes = STEPS.map((s, i) => {
+    const row = i < 3 ? once : ask;
+    if (row.children.length) { const a = document.createElement("div"); a.className = "arrow"; a.textContent = "→"; row.appendChild(a); }
+    const d = document.createElement("div"); d.innerHTML = `<b>${i + 1}</b> ${s.box}`; row.appendChild(d); return d;
+  });
+  let step = 0;
+  function draw() {
+    boxes.forEach((d, i) => { d.classList.toggle("on", i === step); d.classList.toggle("todo", i > step); });
+    const s = STEPS[step];
+    detail.innerHTML = `<div class="msg ${s.kind}"><span class="who">step ${step + 1} of ${STEPS.length} · ${s.who}</span><pre>${esc(s.body)}</pre></div>`;
+    say.textContent = s.say;
+  }
+  document.getElementById("plNext").addEventListener("click", () => { step = Math.min(STEPS.length - 1, step + 1); draw(); });
+  document.getElementById("plBack").addEventListener("click", () => { step = 0; draw(); });
+  draw();
+})();
+
+/* 4 · how big is a passage */
+(() => {
+  const SIZES = {
+    doc: { label: "the whole handbook", tokens: 1900, good: false, verdict: "found, of course: it is everything",
+      passage: "[handbook.md] H-01 What this handbook is for ... H-07 Conditioning. A specimen stays in the chamber at the test temperature for at least 10 minutes before the test starts ... H-30 Standards",
+      why: "One vector for 30 sections is the average of 30 topics: it fits every question a little and none well. And the model gets 1 900 tokens to find one sentence. With a thousand such documents this is no search at all." },
+    section: { label: "one section", tokens: 49, good: true, verdict: "the rule, with its conditions",
+      passage: "[H-07] Conditioning. A specimen stays in the chamber at the test temperature for at least 10 minutes before the test starts. The time counts from the moment the chamber display has reached the test temperature. Tests at 23 °C need no conditioning.",
+      why: "One topic, one vector. The passage carries the rule and what belongs to it: where, how long, counted from when." },
+    sentence: { label: "one sentence", tokens: 15, good: false, verdict: "which time?",
+      passage: "[H-07, sentence 2] The time counts from the moment the chamber display has reached the test temperature.",
+      why: "The sentence was cut out of its context. Its neighbour, the one with the 10 minutes, is a passage of its own now, and may not be among the top five." },
+  };
+  const btns = document.getElementById("chBtns"), panel = document.getElementById("chPanel"), svg = document.getElementById("chBars");
+  let active = "section";
+  const buttons = Object.entries(SIZES).map(([key, s]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = s.label;
+    b.addEventListener("click", () => { active = key; draw(); }); btns.appendChild(b); return [b, key];
+  });
+  function draw() {
+    press(buttons, active);
+    const s = SIZES[active];
+    panel.innerHTML = `<div class="kpis"><span>one passage: <b>≈ ${s.tokens.toLocaleString("en")} tokens</b></span></div>` +
+      `<div class="msg run"><span class="who">the passage the search returns</span><pre>${esc(s.passage)}</pre></div>` +
+      `<div class="verdict ${s.good ? "ok" : "no"}">${s.verdict}</div><div class="say">${s.why}</div>`;
+    svg.innerHTML = "";
+    const x0 = 150, span = 200, lx = t => x0 + span * Math.log10(t) / Math.log10(30000);
+    [10, 100, 1000, 10000].forEach(t => {
+      el("line", { x1: lx(t), y1: 18, x2: lx(t), y2: 170, stroke: C.line, "stroke-dasharray": "3 4" }, svg);
+      txt(svg, lx(t), 190, t.toLocaleString("en"), { "text-anchor": "middle", "font-size": 12, "font-family": MONO, fill: C.dim });
+    });
+    Object.entries(SIZES).forEach(([key, v], i) => {
+      const y = 30 + i * 48, on = key === active;
+      txt(svg, 0, y + 17, v.label, { "font-size": 14, "font-weight": on ? 600 : 400, fill: on ? C.chalk : C.dim });
+      el("rect", { x: x0, y, width: lx(v.tokens) - x0, height: 24, rx: 3, fill: rgba(C.pink, on ? 0.85 : 0.3) }, svg);
+    });
+  }
+  draw();
+})();
+
+/* 5 · two ways to search: toy keyword and cosine scores for six passages; "both" is reciprocal rank fusion, computed here */
+(() => {
+  const PASSAGES = [
+    ["J-2025-09-13-A", "2025-09-13: Machine A. Daily check forgotten in the morning and done after the tests: 10.21 N, out of tolerance. C214-3 at 0 °C, C217-2 at 23 °C, C219-3 at 40 °C. Load cell set to zero again; the check then read 10.01 N."],
+    ["J-2025-10-07-A", "2025-10-07: Machine A. Daily check 9.98 N. C238-2 at 0 °C. A normal day."],
+    ["H-07", "Conditioning. A specimen stays in the chamber at the test temperature for at least 10 minutes before the test starts."],
+    ["J-2025-06-16", "2025-06-16: Group meeting. From today 15 minutes of conditioning at 60 and 80 °C: after 10 minutes the specimens were not yet warm through. The handbook will be updated."],
+    ["H-09", "Daily check. At the start of each test day, hang the 10 N reference weight on each machine. The display must show 10.00 ± 0.05 N."],
+    ["J-2025-03-28-B", "2025-03-28: Maschine B. Tagesprüfung 10,01 N. C043-3 und C046-1 bei 23 °C, C045-1 bei 80 °C. Die Klimakammer brauchte 40 Minuten bis 80 °C, Türdichtung prüfen."],
+  ];
+  const QUERIES = [
+    { label: "an exact name", q: "What did the daily check read on 2025-09-13 on machine A, in N?", right: [0],
+      keyword: [11.5, 2.4, 5.4, 2.5, 9.5, 0.2], meaning: [.67, .72, .23, .28, .54, .38],
+      say: {
+        keyword: "The date 2025-09-13 stands in only two of our 428 passages. A rare word that matches letter for letter: this is what keyword search is for. The other passages score with common words only (daily, check, machine).",
+        meaning: "For the embedding, the entries of machine A all read alike: a machine, a daily check, a few tests. Another day of machine A comes first; the right day is 2nd here, and 144th among all 428 passages.",
+        both: "Among these six, the two rankings together put the right entry first. Among all 428 passages it comes 7th: entries that both searches rank fairly well overtake an entry that is first in one search and far down in the other. Fusion does not always help; Task 3 counts it." } },
+    { label: "other words", q: "How long do we wait before pulling a hot sample?", right: [2, 3],
+      keyword: [0, 0, 1.1, 0, 0, 0], meaning: [.12, .10, .58, .52, .22, .41],
+      say: {
+        keyword: "The question says \"wait\" and \"hot sample\"; the handbook says \"conditioning\" and \"test temperature\". One shared word, \"before\", finds H-07 by luck. The newer rule of 16 June shares no word with the question and is not found.",
+        meaning: "Different words, the same meaning: both rules come first, the old one and the new one.",
+        both: "Both rules stay on top: H-07 has a vote from each search, and the new rule is second by meaning." } },
+    { label: "another language", q: "Was tun, wenn die Kraftmessdose morgens falsch anzeigt?", right: [4],
+      keyword: [0, 0, 0, 0, 0, 0], meaning: [.15, .12, .20, .18, .49, .35],
+      say: {
+        keyword: "A German question, an English handbook: the question shares no content word with the passage that answers it. Keyword search returns nothing.",
+        meaning: "\"Kraftmessdose\" (load cell) lies close to \"reference weight\" and \"display\" in the embedding space, across the two languages.",
+        both: "Where keyword search finds nothing, the fused ranking is the ranking by meaning. On the whole library it rarely finds nothing: a shared \"in\" or \"das\" is enough for a vote, and such passages move up. Look at this row in Task 3." } },
+  ];
+  const METHODS = [["keyword", "keyword"], ["meaning", "meaning"], ["both", "both"]];
+  const table = document.getElementById("seTable"), say = document.getElementById("seSay");
+  let qi = 0, method = "keyword";
+  const ranks = scores => { const order = scores.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]); const r = []; order.forEach(([s, i], k) => r[i] = k + 1); return r; };
+  function fused(query) {
+    const rk = ranks(query.keyword), rm = ranks(query.meaning);
+    return query.keyword.map((s, i) => (s > 0 ? 1 / (60 + rk[i]) : 0) + 1 / (60 + rm[i]));
+  }
+  const qButtons = QUERIES.map((query, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = query.label;
+    b.addEventListener("click", () => { qi = i; draw(); }); document.getElementById("seQ").appendChild(b); return [b, i];
+  });
+  const mButtons = METHODS.map(([key, label]) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = label;
+    b.addEventListener("click", () => { method = key; draw(); }); document.getElementById("seM").appendChild(b); return [b, key];
+  });
+  function draw() {
+    press(qButtons, qi); press(mButtons, method);
+    const query = QUERIES[qi], scores = method === "both" ? fused(query) : query[method];
+    const order = scores.map((s, i) => [s, i]).sort((a, b) => b[0] - a[0]), max = Math.max(...scores, 1e-9);
+    const digits = method === "keyword" ? 1 : method === "meaning" ? 2 : 4;
+    table.innerHTML = `<caption style="text-align:left; padding:4px 8px; color:var(--yellow); font-family:var(--hand); font-size:20px">"${esc(query.q)}"</caption>` +
+      `<tr><th>rank</th><th>id</th><th>passage</th><th>score</th><th></th><th></th></tr>` + order.map(([s, i], k) => {
+        const none = s === 0, right = query.right.includes(i);
+        return `<tr class="${none ? "none" : ""} ${right ? "right" : ""}"><td class="num">${none ? "–" : k + 1}</td><td class="pid tok">${PASSAGES[i][0]}</td><td class="ptext">${esc(PASSAGES[i][1])}</td>` +
+          `<td class="num">${none ? "no match" : s.toFixed(digits)}</td><td class="barbox"><span class="bar" style="width:${(s / max * 100).toFixed(1)}%"></span></td><td class="mark">${right ? "answers it" : ""}</td></tr>`;
+      }).join("");
+    say.textContent = query.say[method];
+  }
+  draw();
+})();
+
+/* 6 · what the model really sees: the parts of the prompt, and three searches for the same question */
+(() => {
+  const REGIONS = [
+    ["whole prompt", "This is everything the model gets: about 400 tokens, not the 18 500 of the whole library. It has never seen the other 423 passages."],
+    ["1 the instruction", "Three rules: only the sources; give the id; and a way out, \"Not in our documents.\" Without the way out, the model answers anyway, like the form of Exercise 7 that could not say no."],
+    ["2 the sources", "The passages our search found, each with the id our code gave it. The model reads them like any prompt. It cannot tell whether a passage is the right one, the newest one, or true."],
+    ["3 the question", "The question comes last, after the sources."],
+  ];
+  const tpl = document.getElementById("prTpl"), say = document.getElementById("prSay");
+  const buttons = REGIONS.map(([name, text], i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = name;
+    b.addEventListener("click", () => {
+      press(buttons, i);
+      tpl.classList.toggle("focus", i > 0);
+      tpl.querySelectorAll(".r").forEach(r => r.classList.toggle("on", r.classList.contains("r" + i)));
+      say.textContent = text;
+    });
+    document.getElementById("prBtns").appendChild(b); return [b, i];
+  });
+  buttons[0][0].click();
+
+  const CASES = [
+    { label: "the old and the new rule found", found: "[H-07] · [J-2025-06-16] · three more", good: true,
+      answers: [["the model answers", "15 minutes [J-2025-06-16]. The handbook still says 10 minutes [H-07]; the group changed it on 16 June 2025."]],
+      verdict: "right, and we can check it: open J-2025-06-16",
+      why: "The search did its job, and the model took the newer of two rules. Both steps had to work." },
+    { label: "only the old rule found", found: "[H-07] · four passages about other things", good: false,
+      answers: [["the model answers", "At least 10 minutes, counted from the moment the chamber has reached 80 °C [H-07]."]],
+      verdict: "wrong, with a correct source",
+      why: "The model did exactly what we asked. The search missed the entry of 16 June, or nobody updated the handbook. A source next to an answer says where it was read, not that it is still true." },
+    { label: "nothing relevant found", found: "five passages about other things", good: false,
+      answers: [["a careful model answers", "Not in our documents."], ["a helpful model answers", "Rubber specimens are usually conditioned for about 30 minutes before a test at elevated temperature."]],
+      verdict: "no answer, or an answer from somewhere else",
+      why: "The second answer comes from the model's training, not from our lab, and nothing on the screen says so. This is why we ask for the id: an answer without one did not come from our library." },
+  ];
+  const panel = document.getElementById("scPanel");
+  const caseButtons = CASES.map((c, i) => {
+    const b = document.createElement("button"); b.type = "button"; b.textContent = c.label;
+    b.addEventListener("click", () => {
+      press(caseButtons, i);
+      panel.innerHTML = `<div class="kpis"><span>the search returns: <b>${c.found}</b></span></div>` +
+        c.answers.map(([who, text]) => `<div class="msg model"><span class="who">${who}</span><pre>${esc(text)}</pre></div>`).join("") +
+        `<div class="verdict ${c.good ? "ok" : "no"}">${c.verdict}</div><div class="say">${c.why}</div>`;
+    });
+    document.getElementById("scBtns").appendChild(b); return [b, i];
+  });
+  caseButtons[0][0].click();
+})();
+
+/* 7 · two places to fail: found or not, right or wrong */
+(() => {
+  const CELLS = [
+    ["found", "right", true, "found and right", "The search found the passage and the model used it. The only cell in which the source next to the answer means something."],
+    ["found", "wrong", false, "found, but wrong", "The model failed: the passage was there, and it misread it, mixed an old rule with a new one, or answered from memory. Repair the prompt, or send fewer and better passages."],
+    ["not found", "right", true, "not found, still right", "Right without the passage: the model knew it from training (what phr means), or it guessed. Fine for textbook facts; for our lab it is luck."],
+    ["not found", "wrong", false, "not found, and wrong", "The search failed. No prompt can repair this: the model never saw the passage. Repair the search: the chunks, keywords and meaning together, more passages."],
+  ];
+  const grid = document.getElementById("faGrid"), say = document.getElementById("faSay");
+  grid.innerHTML = `<span></span><span class="lab">the answer is right</span><span class="lab">the answer is wrong</span>`;
+  const buttons = [];
+  ["found", "not found"].forEach(row => {
+    const lab = document.createElement("span"); lab.className = "lab"; lab.textContent = "passage " + row; grid.appendChild(lab);
+    CELLS.filter(c => c[0] === row).forEach(c => {
+      const b = document.createElement("button"); b.type = "button"; b.className = c[2] ? "good" : "bad"; b.textContent = c[3];
+      const key = c[3];
+      b.addEventListener("click", () => { press(buttons, key); say.textContent = c[4]; });
+      grid.appendChild(b); buttons.push([b, key]);
+    });
+  });
+  buttons[3][0].click();
+})();
+
+</script>
+<script>
+/* lecture navigation: ← / → or PageUp / PageDown jump between sketches (ignored while on a slider) */
+(() => {
+  const stops = [document.querySelector("header"), ...document.querySelectorAll("section")];
+  const current = () => { let best = 0; stops.forEach((el, i) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.35) best = i; }); return best; };
+  document.addEventListener("keydown", e => {
+    if (["INPUT", "TEXTAREA"].includes(e.target.tagName)) return;
+    const next = ["ArrowRight", "PageDown"].includes(e.key), prev = ["ArrowLeft", "PageUp"].includes(e.key);
+    if (!next && !prev) return;
+    e.preventDefault();
+    stops[Math.max(0, Math.min(stops.length - 1, current() + (next ? 1 : -1)))].scrollIntoView({ block: "start" });
+  });
+})();
+</script>
+<div class="keyhint">← / → next sketch</div>
+</body>
+</html>

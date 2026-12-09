@@ -1,0 +1,27 @@
+kind,question,source,truth
+exact name,What happened with C082-2?,J-2025-05-04-B,
+exact name,"What did the daily check read on 2025-09-13 on machine A, in N?",J-2025-09-13-A,10.21
+exact name,Which tests ran on machine B on 2025-04-20?,J-2025-04-20-B,
+exact name,ISO 37: what do we take from this standard?,H-30,
+exact name,Does the test C073-2 count?,J-2025-04-28,
+exact name,"At what speed does the crosshead move, in mm/min?",H-12,500
+exact name,What is a release value?,H-16,
+exact name,What was wrong with C233-3?,J-2025-09-27-B,
+other words,How many minutes do we wait before we pull a hot sample at 80 °C?,J-2025-06-16,15
+other words,Did the electricity failure in July ruin a measurement?,J-2025-07-01,
+other words,How do we make sure each morning that the force sensor is right?,H-09,
+other words,How many good samples must we have before a number goes out to a client?,H-16,2
+other words,How many data points per second does the tester write?,H-14,5
+other words,How many days old may the material be at most when it is pulled?,H-05,14
+other words,Where do we store the calibration mass now?,J-2025-05-26,
+other words,It got too warm in the room in summer. What did we do about the room-temperature tests?,J-2025-07-02,
+other language,Seit welchem Datum gilt die längere Wartezeit in der Kammer bei 60 und 80 °C?,J-2025-06-16,2025-06-16
+other language,"Was passiert mit einem Versuch, wenn die Probe in der Klemme rutscht?",H-10,
+other language,"Wie dick darf eine Probe höchstens sein, in mm?",H-08,2.3
+other language,"Mit welchem Druck schließen die Klemmen, in bar?",H-20,5
+other language,Ab welchem Datum wird das Laborbuch nur noch auf Englisch geschrieben?,J-2025-09-01,2025-09-01
+other language,How many minutes did the chamber of machine B need to reach 80 °C on the day in March when it was so slow?,J-2025-03-28-B,40
+other language,On which date did a daily check fail with a reading below 10 N?,J-2025-06-06-B,2025-06-06
+other language,What did the group decide about specimens with bubbles or nicks?,J-2025-04-07,
+not in the documents,What is the Shore A hardness of C017?,,not in our documents
+textbook,"What do the letters phr stand for, the unit of our recipes?",,per hundred

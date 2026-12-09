@@ -16,6 +16,7 @@ stress–strain curves, plus Treloar's classic uniaxial data.
 | [`E05`](E05) | How the model combines what it sees |
 | [`E06`](E06) | Inside a transformer block (laptop and Google Colab versions of both notebooks) |
 | [`E07`](E07) | Give the model hands: tool use |
+| [`E08`](E08) | Give the model a library: retrieval (RAG); student notebook only for now |
 | [`HW01`](HW01) | Homework 1: the LLM as predictor, in and out of range |
 
 Each folder holds the student notebook (`*_student.ipynb`), its worked solution
